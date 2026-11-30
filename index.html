@@ -337,6 +337,10 @@
   .sn-checks li.yes span { color: var(--emerald); } .sn-checks li.no { color: var(--text-dim); }
   .sn-foot { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; margin-top: 4px; }
   .sn-foot b { display: block; font-size: 1.1rem; font-weight: 900; }
+  .sn-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; text-align: center; margin-top: 8px; padding-top: 8px; border-top: 1px dashed rgba(51,65,85,.7); }
+  .sn-stats b { display: block; font-size: .95rem; font-weight: 900; font-variant-numeric: tabular-nums; }
+  .sn-stats span { font-size: .64rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .sn-break li { font-size: .78rem; } .sn-break li b { text-align: right; }
   .snap-hint { max-width: 440px; margin: 10px auto 0; font-size: .76rem; color: var(--text-dim); text-align: center; }
 
   /* Responsive */
@@ -1561,7 +1565,22 @@ function snapData() {
   const passing = EVENT_ORDER.filter(e => gradeOf(e, bestOf(e))).length;
   const tests = EVENT_ORDER.filter(e => dd[e] != null).map(e => ({ e, v: dd[e], g: gradeOf(e, dd[e]) }));
   const steps = (d.dyn ? d.dyn() : d.steps).filter(s => !/^Log your numbers|^\(Reps are estimates/.test(s));
-  return { n, d, dd, iso, tg, foods, eaten, prot, daysLeft, done, streak, passing, tests, steps, week: Math.floor((n - 1) / 7) + 1 };
+  const segs = adjSegs(d.timer, paceAdj(n).off);
+  const tot = segs.reduce((a, sg) => { a.secs += sg.secs; if (sg.mph) a.mi += sg.mph * sg.secs / 3600; if (sg.mph >= 4.5 && !/^Ruck/.test(sg.label)) a.run += sg.secs; if (sg.mph > a.top && !/^Ruck/.test(sg.label)) a.top = sg.mph; return a; }, { secs: 0, mi: 0, run: 0, top: 0 });
+  return { n, d, dd, iso, tg, foods, eaten, prot, daysLeft, done, streak, passing, tests, steps, segs, tot, breakdown: segBreakdown(segs), week: Math.floor((n - 1) / 7) + 1 };
+}
+// "8 × Run 2:00 @ 4.8 / Walk 1:00 @ 3.5" instead of 15 separate lines
+function segBreakdown(segs) {
+  const out = [], at = sg => sg.mph ? ` @ ${sg.mph.toFixed(1)} mph` : '';
+  for (let i = 0; i < segs.length; i++) {
+    const sg = segs[i], m = sg.label.match(/^(.*) 1\/(\d+)$/);
+    if (m) {
+      const n = +m[2], rest = segs[i + 1]?.kind === 'rest' && n > 1 ? segs[i + 1] : null;
+      out.push(`${n} × ${m[1]} ${mmss(sg.secs)}${at(sg)}${rest ? ` / ${rest.label} ${mmss(rest.secs)}${at(rest)}` : ''}`);
+      i += rest ? 2 * n - 2 : n - 1;
+    } else out.push(`${sg.label} ${mmss(sg.secs)}${at(sg)}`);
+  }
+  return out;
 }
 const fmtVal = (e, v) => PFA[e].unit === 'time' ? mmss(v) : v;
 function renderSnap() {
@@ -1584,7 +1603,10 @@ function renderSnap() {
         ${recap ? `<span class="sn-status ${ok ? 'ok' : 'miss'}">${ok ? '✓ Completed' : '✗ Not done'}</span>` : x.d.dur !== '—' ? `<span class="sn-dur">⏱ ${esc(x.d.dur)}</span>` : ''}</div>
       <div class="sn-title">${esc(x.d.title)}</div>
       ${recap ? (x.dd.rpe ? `<div class="sn-note">Effort ${x.dd.rpe}/10${x.dd.ready ? ' · felt ' + x.dd.ready : ''}</div>` : '')
-        : `<ul class="sn-steps">${x.steps.slice(0, 6).map(s => `<li>${esc(s)}</li>`).join('')}</ul>`}
+        : `<ul class="sn-steps">${x.steps.map(s => `<li>${esc(s)}</li>`).join('')}</ul>`}
+      ${x.tot.secs ? `<div class="sn-stats"><div><b>${mmss(x.tot.secs)}</b><span>${x.d.type === 'ruck' ? 'ruck time' : 'cardio time'}</span></div><div><b>${x.tot.mi.toFixed(1)} mi</b><span>distance</span></div>${x.tot.run ? `<div><b>${Math.round(x.tot.run / 60)} min</b><span>running</span></div><div><b>${x.tot.top.toFixed(1)}</b><span>top mph</span></div>` : x.d.type === 'ruck' ? `<div><b>${esc(x.d.title.match(/\d+ lb/)?.[0] || '')}</b><span>pack</span></div>` : ''}</div>` : ''}
+      ${!recap && x.breakdown.length > 1 ? `<div class="sn-h" style="margin-top:8px">Treadmill breakdown</div><ul class="sn-kv sn-break">${x.breakdown.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+      ${!recap && x.d.cue ? `<div class="sn-note">💬 ${esc(x.d.cue)}</div>` : ''}
       ${recap && x.dd.notes ? `<div class="sn-note">“${esc(x.dd.notes.slice(0, 140))}”</div>` : ''}
     </div>
 
@@ -1603,6 +1625,12 @@ function renderSnap() {
     </div>
 
     ${recap ? `<div class="sn-block"><div class="sn-h">Non-negotiables</div><ul class="sn-checks">${checks}</ul></div>` : ''}
+    ${!recap ? `<div class="sn-block"><div class="sn-h">Also today</div><ul class="sn-kv sn-break">
+      ${x.d.test || x.d.type === 'trial' || x.d.type === 'raceday' ? EVENT_ORDER.filter(e => x.d.type === 'raceday' || x.d.type === 'trial' ? true : e !== 'ruck' && e !== 'tt').map(e => { const b = bestOf(e); return `<li><span>Test · ${esc(PFA[e].name)}</span><b>${PFA[e].passMax ? '≤ 45:00' : PFA[e].unit === 'reps' ? 'min ' + PFA[e].steps[6] : '≤ 8:00'}${b != null ? ` · best ${fmtVal(e, b)}` : ''}</b></li>`; }).join('') : ''}
+      ${x.d.type !== 'rest' && x.n !== 35 ? `<li><span>Grease the groove</span><b>${esc(gtg().replace(', 3–5 times through the day', ' × 3–5'))}</b></li>` : ''}
+      <li><span>Calories / protein</span><b>${fmtK(x.tg.target)} kcal · ${x.tg.protein} g</b></li>
+      <li><span>Sleep · water</span><b>7.5 h · ~3 L</b></li>
+    </ul></div>` : ''}
 
     <div class="sn-foot">
       <div><b>${x.done}/35</b><span>sessions</span></div>
@@ -1615,7 +1643,12 @@ function snapText() {
   const x = snapData(), recap = snapMode === 'recap', ok = !!x.dd.checks.workout;
   const lines = [`PFA Command · Day ${x.n}/35 · ${fmtDate(dateOf(x.n))}`, recap ? 'DAY RECAP' : "TODAY'S PLAN",
     `${recap ? (ok ? '✅' : '❌') : '🏋️'} ${x.d.title}${!recap && x.d.dur !== '—' ? ` (${x.d.dur})` : ''}`];
-  if (!recap) x.steps.slice(0, 6).forEach(s => lines.push('• ' + s));
+  if (!recap) {
+    x.steps.forEach(s => lines.push('• ' + s));
+    if (x.tot.secs) lines.push(`⏱ ${mmss(x.tot.secs)} · ${x.tot.mi.toFixed(1)} mi${x.tot.run ? ` · ${Math.round(x.tot.run / 60)} min running · top ${x.tot.top.toFixed(1)} mph` : ''}`);
+    if (x.breakdown.length > 1) { lines.push('Treadmill:'); x.breakdown.forEach(b => lines.push('  – ' + b)); }
+    if (x.d.type !== 'rest' && x.n !== 35) lines.push(`➕ Grease the groove: ${gtg()}`);
+  } else if (x.tot.secs && x.dd.checks.workout) lines.push(`⏱ ${mmss(x.tot.secs)} · ${x.tot.mi.toFixed(1)} mi${x.tot.run ? ` · ${Math.round(x.tot.run / 60)} min running` : ''}`);
   x.tests.forEach(t => lines.push(`⏱ ${PFA[t.e].name}: ${fmtVal(t.e, t.v)} (${t.g || 'not yet'})`));
   lines.push(`🍽 ${fmtK(x.eaten)} / ${fmtK(x.tg.target)} kcal · protein ${x.prot}/${x.tg.protein} g`);
   if (recap) lines.push(CHECKS.map(c => `${x.dd.checks[c.id] ? '✓' : '✗'} ${c.main}`).join('\n'));
