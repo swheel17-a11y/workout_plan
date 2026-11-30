@@ -295,6 +295,50 @@
   .x-btn { width: 36px; height: 36px; flex-shrink: 0; border-radius: 50%; border: 1px solid var(--border-subtle); background: var(--bg-base); color: var(--text-muted); font-size: 1.1rem; cursor: pointer; }
   .day-nav-arrow:disabled { cursor: default; }
 
+  /* Snapshot */
+  .snap-btn { width: 100%; margin: -6px 0 14px; min-height: 44px; background: var(--cyan-bg); border: 1px solid rgba(6,182,212,.45); color: var(--cyan); border-radius: var(--radius-md); font-size: .85rem; font-weight: 800; letter-spacing: .03em; cursor: pointer; }
+  .snap { position: fixed; inset: 0; z-index: 120; background: #070b14; overflow-y: auto; padding: calc(10px + var(--safe-t)) calc(12px + var(--safe-r)) calc(16px + var(--safe-b)) calc(12px + var(--safe-l)); }
+  .snap[hidden] { display: none; }
+  .snap-bar { max-width: 440px; margin: 0 auto 10px; display: flex; gap: 6px; align-items: center; }
+  .snap-bar .toggle-chip { flex: 1; }
+  .snap-bar .x { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border-subtle); background: var(--bg-card); font-size: 1.1rem; cursor: pointer; flex-shrink: 0; }
+  .snap-card { max-width: 440px; margin: 0 auto; background: linear-gradient(180deg, #111a2e 0%, #0d1424 100%); border: 1px solid #2b3c54; border-radius: 18px; padding: 13px 13px 11px; }
+  .sn-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .sn-brand { font-size: .72rem; font-weight: 900; letter-spacing: .14em; color: var(--cyan); }
+  .sn-date { font-size: 1rem; font-weight: 800; margin-top: 2px; }
+  .sn-day { text-align: right; line-height: 1.05; } .sn-day b { display: block; font-size: 1.4rem; font-weight: 900; } .sn-day span { font-size: .72rem; color: var(--text-muted); font-weight: 700; }
+  .sn-sub { font-size: .78rem; color: var(--text-muted); font-weight: 700; margin-top: 2px; }
+  .sn-mode { margin: 8px 0 7px; font-size: .72rem; font-weight: 900; letter-spacing: .12em; text-transform: uppercase; color: var(--emerald); }
+  .sn-block { background: rgba(15,23,42,.8); border: 1px solid var(--border-subtle); border-left: 4px solid var(--tc, var(--border-subtle)); border-radius: 12px; padding: 9px 11px; margin-bottom: 8px; }
+  .sn-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+  .sn-title { font-size: .96rem; font-weight: 800; line-height: 1.25; }
+  .sn-dur { font-size: .78rem; font-weight: 700; color: var(--text-muted); }
+  .sn-status { font-size: .78rem; font-weight: 900; padding: 3px 9px; border-radius: 999px; }
+  .sn-status.ok { background: var(--emerald-bg); color: var(--emerald); } .sn-status.miss { background: var(--crimson-bg); color: #fca5a5; }
+  .sn-steps { list-style: none; margin-top: 5px; display: flex; flex-direction: column; gap: 2px; }
+  .sn-steps li { font-size: .78rem; color: #e2e8f0; padding-left: 14px; position: relative; line-height: 1.35; }
+  .sn-steps li::before { content: "▸"; position: absolute; left: 0; color: var(--emerald); }
+  .sn-h { font-size: .68rem; font-weight: 900; letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 4px; }
+  .sn-note { font-size: .78rem; color: var(--text-muted); margin-top: 6px; }
+  .sn-fuel { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; text-align: center; }
+  .sn-fuel b { display: block; font-size: 1rem; font-weight: 900; font-variant-numeric: tabular-nums; } .sn-fuel b small { font-size: .7rem; color: var(--text-muted); }
+  .sn-fuel b.g { color: var(--emerald); } .sn-fuel b.a { color: var(--amber); }
+  .sn-fuel span, .sn-foot span { font-size: .68rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .sn-bar { height: 6px; background: #090d16; border-radius: 99px; overflow: hidden; margin-top: 8px; border: 1px solid #263349; }
+  .sn-bar i { display: block; height: 100%; background: linear-gradient(90deg, var(--cyan), var(--emerald)); }
+  .sn-bar.thin { height: 4px; margin-top: 10px; }
+  .sn-kv { list-style: none; margin-top: 4px; font-size: .8rem; }
+  .sn-kv li { display: flex; justify-content: space-between; gap: 8px; padding: 2px 0; border-bottom: 1px dashed rgba(51,65,85,.6); }
+  .sn-kv li:last-child { border-bottom: 0; } .sn-kv span { color: var(--text-muted); } .sn-kv b { font-variant-numeric: tabular-nums; }
+  .sn-kv i { font-style: normal; font-size: .7rem; font-weight: 900; padding: 1px 6px; border-radius: 99px; margin-left: 4px; }
+  .sn-kv i.pass { background: var(--emerald-bg); color: var(--emerald); } .sn-kv i.fail { background: var(--crimson-bg); color: #fca5a5; }
+  .sn-checks { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 3px 10px; font-size: .8rem; font-weight: 700; }
+  .sn-checks li span { display: inline-block; width: 18px; font-weight: 900; }
+  .sn-checks li.yes span { color: var(--emerald); } .sn-checks li.no { color: var(--text-dim); }
+  .sn-foot { display: grid; grid-template-columns: repeat(3, 1fr); text-align: center; margin-top: 4px; }
+  .sn-foot b { display: block; font-size: 1.1rem; font-weight: 900; }
+  .snap-hint { max-width: 440px; margin: 10px auto 0; font-size: .76rem; color: var(--text-dim); text-align: center; }
+
   /* Responsive */
   @media (max-width: 820px) {
     .mission-grid, .playbook-grid { grid-template-columns: 1fr; }
@@ -370,6 +414,7 @@
       <button class="day-nav-arrow" id="nextDay" aria-label="Next day">›</button>
     </div>
 
+    <button class="snap-btn snap-open">📸 Snapshot for the group</button>
     <div class="mission-grid">
       <div>
         <div class="card">
@@ -511,6 +556,7 @@
       <button class="day-nav-arrow" id="fuelNext" aria-label="Next day">›</button>
     </div>
 
+    <button class="snap-btn snap-open" data-from="fuel">📸 Snapshot for the group</button>
     <div class="mission-grid">
       <div>
         <div class="card">
@@ -685,6 +731,16 @@
   </section>
 </main>
 
+<div class="snap" id="snap" hidden role="dialog" aria-modal="true" aria-label="Snapshot">
+  <div class="snap-bar">
+    <button class="toggle-chip" data-snapmode="plan" aria-pressed="true">Today's plan</button>
+    <button class="toggle-chip" data-snapmode="recap" aria-pressed="false">Day recap</button>
+    <button class="toggle-chip" id="snapShare" style="flex:0 0 auto">Share text</button>
+    <button class="x" id="snapClose" aria-label="Close snapshot">✕</button>
+  </div>
+  <div class="snap-card" id="snapCard"></div>
+  <div class="snap-hint">Screenshot this card, or tap Share text to send it as a message.</div>
+</div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
@@ -1493,6 +1549,96 @@ function initFuel() {
   $('pWt').onchange = e => { const kg = wParse(e.target.value); if (kg && kg > 30 && kg < 300) setP('weightKg', kg); else renderProfile(); };
 }
 
+/* ---------- Snapshot: a screenshot-ready card for the group ---------- */
+let snapMode = 'plan';
+const SNAP_LBL = { workout: 'Session done', gtg: 'Grease the groove', sleep: 'Sleep 7.5 h', fuel: 'Calories + protein' };
+function snapData() {
+  const n = sel, d = PLAN[n - 1], dd = dayData(n), iso = fmtISO(dateOf(n));
+  const tg = targets(iso), foods = foodOf(iso), eaten = eatenOf(iso), prot = foods.reduce((a, f) => a + f.p, 0);
+  const daysLeft = Math.round((dateOf(35) - dateOf(n)) / DAY_MS);
+  let done = 0; for (let i = 1; i <= 35; i++) if (S.days[i]?.checks?.workout) done++;
+  let streak = 0, k = n; if (!S.days[k]?.checks?.workout) k--; while (k >= 1 && S.days[k]?.checks?.workout) { streak++; k--; }
+  const passing = EVENT_ORDER.filter(e => gradeOf(e, bestOf(e))).length;
+  const tests = EVENT_ORDER.filter(e => dd[e] != null).map(e => ({ e, v: dd[e], g: gradeOf(e, dd[e]) }));
+  const steps = (d.dyn ? d.dyn() : d.steps).filter(s => !/^Log your numbers|^\(Reps are estimates/.test(s));
+  return { n, d, dd, iso, tg, foods, eaten, prot, daysLeft, done, streak, passing, tests, steps, week: Math.floor((n - 1) / 7) + 1 };
+}
+const fmtVal = (e, v) => PFA[e].unit === 'time' ? mmss(v) : v;
+function renderSnap() {
+  const x = snapData(), recap = snapMode === 'recap', ok = !!x.dd.checks.workout;
+  document.querySelectorAll('[data-snapmode]').forEach(b => b.setAttribute('aria-pressed', b.dataset.snapmode === snapMode));
+  const left = x.tg.target - x.eaten, pct = Math.min(100, x.eaten / x.tg.target * 100);
+  const def = x.tg.tdee - x.eaten;
+  const checks = CHECKS.map(c => `<li class="${x.dd.checks[c.id] ? 'yes' : 'no'}"><span>${x.dd.checks[c.id] ? '✓' : '○'}</span>${esc(SNAP_LBL[c.id] || c.main)}</li>`).join('');
+  const meals = MEALS.map(m => { const it = x.foods.filter(f => f.meal === m); return it.length ? `<li><span>${m}</span><b>${fmtK(it.reduce((a, f) => a + f.kcal, 0))}</b></li>` : ''; }).join('');
+  $('snapCard').innerHTML = `
+    <div class="sn-top">
+      <div><div class="sn-brand">PFA COMMAND</div><div class="sn-date">${dateOf(x.n).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</div></div>
+      <div class="sn-day"><b>Day ${x.n}</b><span>of 35</span></div>
+    </div>
+    <div class="sn-sub">Week ${x.week} · ${x.daysLeft > 0 ? `${x.daysLeft} days to test` : x.daysLeft === 0 ? 'TEST DAY' : 'test complete'}</div>
+    <div class="sn-mode">${recap ? 'Day recap' : "Today's plan"}</div>
+
+    <div class="sn-block" style="--tc:${TYPES[x.d.type].color}">
+      <div class="sn-row"><span class="badge badge-${x.d.type}">${TYPES[x.d.type].name}</span>
+        ${recap ? `<span class="sn-status ${ok ? 'ok' : 'miss'}">${ok ? '✓ Completed' : '✗ Not done'}</span>` : x.d.dur !== '—' ? `<span class="sn-dur">⏱ ${esc(x.d.dur)}</span>` : ''}</div>
+      <div class="sn-title">${esc(x.d.title)}</div>
+      ${recap ? (x.dd.rpe ? `<div class="sn-note">Effort ${x.dd.rpe}/10${x.dd.ready ? ' · felt ' + x.dd.ready : ''}</div>` : '')
+        : `<ul class="sn-steps">${x.steps.slice(0, 6).map(s => `<li>${esc(s)}</li>`).join('')}</ul>`}
+      ${recap && x.dd.notes ? `<div class="sn-note">“${esc(x.dd.notes.slice(0, 140))}”</div>` : ''}
+    </div>
+
+    ${x.tests.length ? `<div class="sn-block"><div class="sn-h">Test results</div><ul class="sn-kv">${x.tests.map(t => `<li><span>${esc(PFA[t.e].name)}</span><b>${fmtVal(t.e, t.v)} <i class="${t.g ? 'pass' : 'fail'}">${t.g || 'not yet'}</i></b></li>`).join('')}</ul></div>` : ''}
+
+    <div class="sn-block">
+      <div class="sn-h">Fuel</div>
+      <div class="sn-fuel">
+        <div><b>${fmtK(x.eaten)}</b><span>eaten</span></div>
+        <div><b>${fmtK(x.tg.target)}</b><span>target</span></div>
+        <div><b class="${left >= 0 ? 'g' : 'a'}">${fmtK(Math.abs(left))}</b><span>${left >= 0 ? 'left' : 'over'}</span></div>
+        <div><b>${x.prot}<small>/${x.tg.protein}g</small></b><span>protein</span></div>
+      </div>
+      <div class="sn-bar"><i style="width:${pct}%;${left < 0 ? 'background:var(--amber)' : ''}"></i></div>
+      ${x.foods.length ? `<ul class="sn-kv">${meals}</ul><div class="sn-note">${def >= 0 ? `Deficit so far ${fmtK(def)} kcal` : `Surplus ${fmtK(-def)} kcal`} · planned ${fmtK(x.tg.deficit)}</div>` : `<div class="sn-note">Nothing logged yet · planned deficit ${fmtK(x.tg.deficit)} kcal</div>`}
+    </div>
+
+    ${recap ? `<div class="sn-block"><div class="sn-h">Non-negotiables</div><ul class="sn-checks">${checks}</ul></div>` : ''}
+
+    <div class="sn-foot">
+      <div><b>${x.done}/35</b><span>sessions</span></div>
+      <div><b>${x.streak}</b><span>day streak</span></div>
+      <div><b>${x.passing}/5</b><span>events passing</span></div>
+    </div>
+    <div class="sn-bar thin"><i style="width:${x.done / 35 * 100}%"></i></div>`;
+}
+function snapText() {
+  const x = snapData(), recap = snapMode === 'recap', ok = !!x.dd.checks.workout;
+  const lines = [`PFA Command · Day ${x.n}/35 · ${fmtDate(dateOf(x.n))}`, recap ? 'DAY RECAP' : "TODAY'S PLAN",
+    `${recap ? (ok ? '✅' : '❌') : '🏋️'} ${x.d.title}${!recap && x.d.dur !== '—' ? ` (${x.d.dur})` : ''}`];
+  if (!recap) x.steps.slice(0, 6).forEach(s => lines.push('• ' + s));
+  x.tests.forEach(t => lines.push(`⏱ ${PFA[t.e].name}: ${fmtVal(t.e, t.v)} (${t.g || 'not yet'})`));
+  lines.push(`🍽 ${fmtK(x.eaten)} / ${fmtK(x.tg.target)} kcal · protein ${x.prot}/${x.tg.protein} g`);
+  if (recap) lines.push(CHECKS.map(c => `${x.dd.checks[c.id] ? '✓' : '✗'} ${c.main}`).join('\n'));
+  lines.push(`📈 ${x.done}/35 sessions · streak ${x.streak} · ${x.passing}/5 events passing · ${x.daysLeft > 0 ? x.daysLeft + ' days to test' : 'test day'}`);
+  return lines.join('\n');
+}
+function openSnap() {
+  snapMode = new Date().getHours() >= 17 ? 'recap' : 'plan';
+  renderSnap(); $('snap').hidden = false; document.body.style.overflow = 'hidden';
+}
+function closeSnap() { $('snap').hidden = true; document.body.style.overflow = ''; renderToday(); }
+function initSnap() {
+  document.querySelectorAll('.snap-open').forEach(b => b.onclick = () => { if (b.dataset.from === 'fuel') { const n = planDayOf(fuelDate); if (n) sel = n; } openSnap(); });
+  $('snapClose').onclick = closeSnap;
+  document.querySelectorAll('[data-snapmode]').forEach(b => b.onclick = () => { snapMode = b.dataset.snapmode; renderSnap(); });
+  $('snapShare').onclick = async () => {
+    const text = snapText();
+    try { if (navigator.share) { await navigator.share({ text }); return; } } catch (e) { if (e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(text); toast('Copied — paste it in the group chat'); } catch (e) { toast('Sharing not available here'); }
+  };
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('snap').hidden) closeSnap(); });
+}
+
 /* ---------- Tabs ---------- */
 function showTab(name) {
   document.querySelectorAll('.nav-btn').forEach(b => { const on = b.dataset.tab === name; b.classList.toggle('active', on); b.setAttribute('aria-selected', on); });
@@ -1619,6 +1765,7 @@ function init() {
   };
 
   initFuel();
+  initSnap();
   renderAll();
   let tab = 'today'; try { tab = sessionStorage.getItem('sub8-tab') || 'today'; } catch (e) {}
   showTab(tab);
