@@ -359,6 +359,19 @@
   .preset-btn.extra-preset { font-size: .72rem; min-height: 34px; padding: 6px 9px; color: var(--text-muted); background: transparent; border-style: dashed; }
   .preset-btn.extra-preset.active-preset { color: var(--cyan); border-style: solid; }
   .preset-lbl { flex: 1 1 100%; font-size: .7rem; font-weight: 700; color: var(--text-dim); text-transform: uppercase; letter-spacing: .05em; margin-top: 2px; }
+  .fx-eq { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; text-align: center; gap: 4px; }
+  .fx-eq.small { grid-template-columns: repeat(3, 1fr); }
+  .fx-eq b { display: block; font-size: 1.5rem; font-weight: 900; font-variant-numeric: tabular-nums; line-height: 1.1; }
+  .fx-eq.small b { font-size: 1.15rem; }
+  .fx-eq span { font-size: .7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .04em; }
+  .fx-eq i { font-style: normal; font-size: 1.2rem; color: var(--text-dim); font-weight: 800; }
+  .fx-status { font-size: .86rem; font-weight: 600; color: var(--text-main); padding: 8px 10px; border-radius: var(--radius-sm); background: var(--bg-base); border: 1px solid var(--border-subtle); }
+  .fx-status.ok { border-color: rgba(16,185,129,.5); color: #a7f3d0; } .fx-status.warn { border-color: rgba(245,158,11,.6); color: #fde68a; }
+  .fx-prot { margin-top: 12px; }
+  .fx-prot-top { display: flex; justify-content: space-between; font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); margin-bottom: 5px; }
+  .fx-prot-top b { color: var(--text-main); font-variant-numeric: tabular-nums; }
+  .fx-prot-fill { background: linear-gradient(90deg, #60a5fa, #a78bfa); }
+  .fx-break li span b, .fx-break li > b b { color: var(--text-main); }
   /* Responsive */
   @media (max-width: 820px) {
     .mission-grid, .playbook-grid { grid-template-columns: 1fr; }
@@ -604,12 +617,25 @@
     <div class="mission-grid">
       <div>
         <div class="card">
-          <div class="card-header"><div class="card-title">Today's budget</div></div>
-          <div class="big-row"><span class="big-num text-emerald" id="fuelLeft">0</span><span class="big-lbl" id="fuelLeftLbl">calories left</span></div>
-          <div class="progress-track" style="margin:8px 0 10px"><div class="progress-fill" id="fuelBar"></div></div>
-          <div class="workout-specs" id="fuelStats"></div>
-          <div class="card-note" id="fuelBurn" style="margin-bottom:10px"></div>
-          <div class="alert-banner" id="fuelWhy" style="margin-bottom:0"></div>
+          <div class="card-header"><div class="card-title" id="fxTitle">Today's calories</div><div class="card-note" id="fxDayType"></div></div>
+          <div class="fx-eq">
+            <div><b id="fxTarget">0</b><span>target</span></div><i aria-hidden="true">−</i>
+            <div><b id="fxEaten">0</b><span>eaten</span></div><i aria-hidden="true">=</i>
+            <div><b id="fuelLeft" class="text-emerald">0</b><span id="fuelLeftLbl">left</span></div>
+          </div>
+          <div class="progress-track" style="margin:10px 0 8px"><div class="progress-fill" id="fuelBar"></div></div>
+          <div class="fx-status" id="fxStatus"></div>
+          <div class="fx-prot">
+            <div class="fx-prot-top"><span>Protein</span><b id="fxProt"></b></div>
+            <div class="progress-track"><div class="progress-fill fx-prot-fill" id="fxProtBar"></div></div>
+            <div class="card-note" id="fxProtNote" style="margin-top:4px"></div>
+          </div>
+          <details class="test-log" id="fxHow" style="margin:12px 0 0">
+            <summary>How today's target is set</summary>
+            <ul class="sn-kv fx-break" id="fxBreak"></ul>
+            <div class="card-note" style="margin-top:8px">Burn is an estimate (±10–15%). Your 2-week weight trend is the real check — see "This week" below.</div>
+          </details>
+          <div class="alert-banner" id="fuelWhy" style="margin:10px 0 0"></div>
         </div>
 
         <div class="card">
@@ -636,10 +662,10 @@
 
       <div>
         <div class="card">
-          <div class="card-header"><div class="card-title">Last 7 days</div><div class="card-note">deficit vs plan</div></div>
+          <div class="card-header"><div class="card-title">This week</div><div class="card-note">last 7 days</div></div>
+          <div class="fx-week" id="weekSum"></div>
           <div class="chart-wrap" id="chartWeek"></div>
-          <div class="card-note" id="weekSum"></div>
-          <div class="card-note" style="margin-top:6px">Bars = calories under your estimated burn. Dashed line = planned deficit for that day. Amber = surplus.</div>
+          <div class="card-note">Each bar = how far under your burn you ate that day. Dashed line = what was planned. Amber = ate more than you burned.</div>
         </div>
         <div class="card">
           <div class="card-header"><div class="card-title">Weight trend</div><div class="card-note">from Today → biometrics</div></div>
@@ -647,7 +673,8 @@
           <div class="card-note">Weigh in on waking, a few times a week. Watch the trend, not the day.</div>
         </div>
         <div class="card">
-          <div class="card-header"><div class="card-title">Your numbers</div></div>
+          <details class="test-log" id="profBox" style="border:0;padding:0;margin:0;background:none">
+          <summary style="padding:0 0 10px">Your numbers (set once)</summary>
           <div class="form-row-2">
             <div class="input-group"><label for="pUnits">Units</label><select class="input-field" id="pUnits"><option value="imperial">lb · ft/in</option><option value="metric">kg · cm</option></select></div>
             <div class="input-group"><label for="pSex">Sex (for BMR)</label><select class="input-field" id="pSex"><option value="m">Male</option><option value="f">Female</option></select></div>
@@ -664,6 +691,7 @@
           <div class="input-group" style="margin-bottom:10px"><label for="pActivity">Daily life (outside workouts)</label>
             <select class="input-field" id="pActivity"><option value="1.2">Desk job, few steps</option><option value="1.375">On feet some, ~7k steps</option><option value="1.55">Active job, 10k+ steps</option></select></div>
           <div class="card-note">Burn is estimated (Mifflin-St Jeor + the day's planned workout) and uses your latest logged weight. Treat it as a starting point: if the 2-week weight trend doesn't match, nudge the deficit.</div>
+          </details>
         </div>
       </div>
     </div>
@@ -923,7 +951,7 @@ const TYPES = {
   engine:     { name: 'Long run',   color: '#10b981' },
   ruck:       { name: 'Ruck',       color: '#d6a46c' },
   upper:      { name: 'Upper body', color: '#60a5fa' },
-  crosstrain: { name: 'Walk',       color: '#a855f7' },
+  crosstrain: { name: 'Walk / bike', color: '#a855f7' },
   rest:       { name: 'Rest',       color: '#64748b' },
   raceday:    { name: 'Test day',   color: '#34d399' },
 };
@@ -1634,21 +1662,49 @@ function renderFuel() {
   $('fuelBadges').innerHTML = tg.n ? `<span class="badge badge-week">Day ${tg.n}</span><span class="badge badge-${tg.type}">${TYPES[tg.type].name}</span>` : '<span class="badge badge-rest">Off-plan day</span>';
   $('fuelNext').disabled = iso >= todayISO();
 
-  const left = tg.target - eaten;
+  const left = tg.target - eaten, past = iso < todayISO(), hour = new Date().getHours(), final = past || hour >= 20;
+  const realDef = tg.tdee - eaten;
+  $('fxTitle').textContent = isToday ? "Today's calories" : 'Calories';
+  $('fxDayType').textContent = tg.n ? (tg.deficit === 0 ? 'Test fuel day' : tg.deficit < S.profile.deficit ? 'Hard day — eat more' : 'Normal day') : '';
+  $('fxTarget').textContent = fmtK(tg.target); $('fxEaten').textContent = fmtK(eaten);
   $('fuelLeft').textContent = fmtK(Math.abs(left));
-  $('fuelLeftLbl').textContent = left >= 0 ? 'calories left' : 'calories over target';
-  $('fuelLeft').className = 'big-num ' + (left >= 0 ? 'text-emerald' : 'text-amber');
+  $('fuelLeftLbl').textContent = left >= 0 ? 'left' : 'over';
+  $('fuelLeft').className = left >= 0 ? 'text-emerald' : 'text-amber';
   $('fuelBar').style.width = Math.min(100, eaten / tg.target * 100) + '%';
   $('fuelBar').style.background = left >= 0 ? '' : 'var(--amber)';
-  $('fuelStats').innerHTML = `<span class="spec-chip">Target ${fmtK(tg.target)}</span><span class="spec-chip">Eaten ${fmtK(eaten)}</span><span class="spec-chip">Protein ${prot}/${tg.protein} g</span>`;
-  const dToday = tg.tdee - eaten;
-  $('fuelBurn').innerHTML = `Est. burn <b>${fmtK(tg.tdee)}</b> = resting ${fmtK(tg.bmr)} × ${S.profile.activity} daily life${tg.work ? ` + ${fmtK(tg.work)} workout` : ''}. ` +
-    (foods.length ? `Deficit so far: <b class="${dToday >= 0 ? 'text-emerald' : 'text-amber'}">${dToday >= 0 ? '' : '+'}${fmtK(Math.abs(dToday))}${dToday >= 0 ? '' : ' surplus'}</b>.` : 'Log food to see your deficit.');
+  // Plain-English status
+  const st = $('fxStatus'); let msg, cls = '';
+  if (!foods.length) msg = past ? 'Nothing logged for this day.' : `Nothing logged yet. Roughly ${fmtK(Math.round(tg.target / 3.5 / 10) * 10)} per meal plus a snack gets you there.`;
+  else if (!final) {
+    const mealsLeft = hour < 11 ? 3 : hour < 16 ? 2 : 1;
+    msg = left > 0 ? `${fmtK(left)} left today — about ${fmtK(Math.round(left / mealsLeft / 10) * 10)} for each of your next ${mealsLeft > 1 ? mealsLeft + ' meals' : 'meal'}.` : `${fmtK(-left)} over target. Keep the rest of today light — no need to make it up tomorrow.`;
+    if (left < 0) cls = 'warn';
+  } else if (left > 300) { msg = `Ended ${fmtK(left)} under target, so your real deficit was about ${fmtK(realDef)} (planned ${fmtK(tg.deficit)}). That's too big while training hard — eat closer to target.`; cls = 'warn'; }
+  else if (left < -200) { msg = `Ended ${fmtK(-left)} over target (deficit about ${fmtK(Math.max(0, realDef))} instead of ${fmtK(tg.deficit)}). One day doesn't matter — the weekly trend does.`; cls = 'warn'; }
+  else { msg = `✓ On target. Real deficit about ${fmtK(realDef)} (planned ${fmtK(tg.deficit)}).`; cls = 'ok'; }
+  st.textContent = msg; st.className = 'fx-status ' + cls;
+  // Protein
+  const pLeft = tg.protein - prot;
+  $('fxProt').textContent = `${prot} / ${tg.protein} g`;
+  $('fxProtBar').style.width = Math.min(100, prot / tg.protein * 100) + '%';
+  $('fxProtNote').textContent = pLeft <= 0 ? '✓ Protein goal hit.' : `${pLeft} g to go — e.g. a chicken breast ≈ 30 g, Greek yogurt cup ≈ 15–20 g, 3 eggs ≈ 18 g, protein shake ≈ 25 g.`;
+  // How the target is set
+  const act = S.profile.activity, actName = { 1.2: 'desk job', 1.375: 'on feet some', 1.55: 'active job' }[act] || 'daily life';
+  const why = tg.deficit === 0 ? 'test fuel day: no deficit' : tg.deficit < S.profile.deficit ? `hard day: half of your ${fmtK(S.profile.deficit)}` : 'your daily deficit';
+  $('fxBreak').innerHTML = [
+    ['Resting burn (age, height, weight)', fmtK(tg.bmr)],
+    [`Daily life (${actName})`, '+' + fmtK(Math.round(tg.bmr * (act - 1)))],
+    [tg.n ? `Today's session (${esc(TYPES[tg.type].name.toLowerCase())})` : 'Training', tg.work ? '+' + fmtK(tg.work) : '+0'],
+    ['<b>= Estimated burn</b>', `<b>${fmtK(tg.tdee)}</b>`],
+    [`Deficit (${why})`, '−' + fmtK(tg.deficit)],
+    [`<b>= Target${tg.floorHit ? ' (raised to the safe minimum)' : ''}</b>`, `<b>${fmtK(tg.target)}</b>`],
+  ].map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('');
   const note = $('fuelWhy');
   note.className = 'alert-banner'; note.textContent = '';
   if (!S.profile.set) { note.classList.add('show-info'); note.textContent = 'Fill in "Your numbers" (below on phones) so the target fits you. Defaults are a 35-year-old, 5′10″, 180 lb man.'; }
   else if (tg.floorHit) { note.classList.add('show-yellow'); note.textContent = `Target held at the ${fmtK(tg.target)} kcal floor — eating less than this while training hurts recovery more than it helps.`; }
   else if (tg.why) { note.classList.add('show-info'); note.textContent = tg.why; }
+  if (!renderFuel.didOpen) { $('profBox').open = !S.profile.set; renderFuel.didOpen = true; }
 
   // recent foods
   const rec = recentFoods();
@@ -1676,10 +1732,12 @@ function renderWeek() {
   for (let i = 6; i >= 0; i--) { const d = parseISO(fuelDate); d.setDate(d.getDate() - i); const iso = fmtISO(d); const f = foodOf(iso); days.push({ iso, d, logged: f.length > 0, def: f.length ? targets(iso).tdee - eatenOf(iso) : 0, goal: targets(iso).deficit }); }
   const logged = days.filter(x => x.logged);
   const total = logged.reduce((a, x) => a + x.def, 0);
-  $('weekSum').innerHTML = logged.length
-    ? `<b class="${total >= 0 ? 'text-emerald' : 'text-amber'}">${total >= 0 ? '' : '+'}${fmtK(Math.abs(total))}</b> ${total >= 0 ? 'deficit' : 'surplus'} over ${logged.length} logged day${logged.length > 1 ? 's' : ''} ≈ <b>${(Math.abs(total) / 3500 * (imperial() ? 1 : 1 / LB)).toFixed(2)} ${wUnit()}</b> ${total >= 0 ? 'lost' : 'gained'}`
-    : 'Log a few days to see your weekly deficit.';
-  const W = 340, H = 150, L = 34, R = 6, Tp = 14, B = 22;
+  if (logged.length) {
+    const avg = total / logged.length, plan = logged.reduce((a, x) => a + x.goal, 0) / logged.length, perWeek = avg * 7 / 3500 * (imperial() ? 1 : 1 / LB);
+    const verdict = avg < 0 ? 'You ate more than you burned on average — check that everything is logged.' : perWeek > (imperial() ? 1.5 : 0.7) ? 'Faster than ideal while training — eat closer to your targets.' : avg < plan * 0.5 ? 'Smaller than planned — fine if your weight is still trending down.' : 'Right where it should be.';
+    $('weekSum').innerHTML = `<div class="fx-eq small"><div><b>${fmtK(Math.round(avg))}</b><span>avg deficit / day</span></div><div><b>${fmtK(Math.round(plan))}</b><span>planned</span></div><div><b>${avg >= 0 ? '' : '+'}${Math.abs(perWeek).toFixed(1)}</b><span>${wUnit()}/week ${avg >= 0 ? 'loss' : 'gain'}</span></div></div><div class="card-note" style="margin:6px 0 8px">${verdict} Based on ${logged.length} logged day${logged.length > 1 ? 's' : ''}.</div>`;
+  } else $('weekSum').innerHTML = '<div class="card-note" style="margin-bottom:8px">Log a few days of food to see your weekly deficit.</div>';
+  const W = 340, H = 150, L = 34, R = 6, Tp = 22, B = 22;
   const vals = days.map(x => x.def).concat(days.map(x => x.goal));
   let hi = Math.max(100, ...vals), lo = Math.min(0, ...vals);
   hi = Math.ceil(hi / 250) * 250; lo = Math.floor(lo / 250) * 250;
