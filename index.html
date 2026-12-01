@@ -372,6 +372,7 @@
   .fx-prot-top b { color: var(--text-main); font-variant-numeric: tabular-nums; }
   .fx-prot-fill { background: linear-gradient(90deg, #60a5fa, #a78bfa); }
   .fx-break li span b, .fx-break li > b b { color: var(--text-main); }
+  .fx-step-fill { background: linear-gradient(90deg, #f59e0b, #10b981); }
   /* Responsive */
   @media (max-width: 820px) {
     .mission-grid, .playbook-grid { grid-template-columns: 1fr; }
@@ -630,6 +631,12 @@
             <div class="progress-track"><div class="progress-fill fx-prot-fill" id="fxProtBar"></div></div>
             <div class="card-note" id="fxProtNote" style="margin-top:4px"></div>
           </div>
+          <div class="fx-prot">
+            <div class="fx-prot-top"><span>Steps</span><b id="fxSteps"></b></div>
+            <div class="progress-track"><div class="progress-fill fx-step-fill" id="fxStepBar"></div></div>
+            <div class="scan-row" style="margin-top:6px"><input class="input-field" id="inSteps" type="number" inputmode="numeric" min="0" max="80000" placeholder="Steps from Google Fit" aria-label="Steps today"><button class="sm-btn" id="stepsSave">Save</button></div>
+            <div class="card-note" id="fxStepNote" style="margin-top:4px"></div>
+          </div>
           <details class="test-log" id="fxHow" style="margin:12px 0 0">
             <summary>How today's target is set</summary>
             <ul class="sn-kv fx-break" id="fxBreak"></ul>
@@ -688,7 +695,8 @@
             <div class="input-group"><label for="pWt" id="pWtLbl">Starting weight</label><input class="input-field" id="pWt" type="number" inputmode="decimal" step="0.1"></div>
             <div class="input-group"><label for="pDeficit">Daily deficit</label><select class="input-field" id="pDeficit"><option value="0">0 · maintain</option><option value="250">250 · gentle</option><option value="400">400 · steady</option><option value="500">500 · max while training</option></select></div>
           </div>
-          <div class="input-group" style="margin-bottom:10px"><label for="pActivity">Daily life (outside workouts)</label>
+          <div class="input-group" style="margin-bottom:10px"><label for="pStepGoal">Daily step goal</label><select class="input-field" id="pStepGoal"><option value="5000">5,000</option><option value="6000">6,000</option><option value="7500">7,500</option><option value="9000">9,000</option><option value="10000">10,000</option></select></div>
+          <div class="input-group" style="margin-bottom:10px"><label for="pActivity">Daily life (used on days without steps)</label>
             <select class="input-field" id="pActivity"><option value="1.2">Desk job, few steps</option><option value="1.375">On feet some, ~7k steps</option><option value="1.55">Active job, 10k+ steps</option></select></div>
           <div class="card-note">Burn is estimated (Mifflin-St Jeor + the day's planned workout) and uses your latest logged weight. Treat it as a starting point: if the 2-week weight trend doesn't match, nudge the deficit.</div>
           </details>
@@ -1159,7 +1167,7 @@ function defaultStart() {
   if (days >= 28 && days <= 60) { j.setDate(j.getDate() - 34); return fmtISO(j); }
   return todayISO();
 }
-function defaults() { return { version: 2, start: defaultStart(), bpm: 160, voice: true, days: {}, food: {}, barcodes: {}, mods: {}, ruckAdj: 0, paceManual: 0, profile: { ...DEFAULT_PROFILE } }; }
+function defaults() { return { version: 2, start: defaultStart(), bpm: 160, voice: true, days: {}, food: {}, barcodes: {}, mods: {}, steps: {}, ruckAdj: 0, paceManual: 0, profile: { ...DEFAULT_PROFILE } }; }
 let S = defaults();
 function load() {
   try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(defaults(), JSON.parse(raw)); } catch (e) {}
@@ -1169,6 +1177,7 @@ function load() {
   S.profile = Object.assign({ ...DEFAULT_PROFILE }, S.profile);
   if (typeof S.barcodes !== 'object' || !S.barcodes) S.barcodes = {};
   if (typeof S.mods !== 'object' || !S.mods) S.mods = {};
+  if (typeof S.steps !== 'object' || !S.steps) S.steps = {};
   if (S.version < 2) { // v1 stored weight as typed (assume lb); v2 stores kg
     Object.values(S.days).forEach(d => { if (d.weight) d.weight = +(d.weight / 2.20462).toFixed(2); });
     S.version = 2;
@@ -1628,18 +1637,27 @@ function latestWeightKg(iso) {
   for (let n = upto; n >= 1; n--) { const w = S.days[n]?.weight; if (w) return w; }
   return S.profile.weightKg;
 }
+// ~0.035 kcal per step at 185 lb (net walking cost); steps from the planned session are subtracted so gym steps aren't counted twice
+const KCAL_PER_STEP_KG = 0.00042;
+function workoutSteps(n) {
+  return Math.round(planDay(n).timer.reduce((a, sg) => a + (sg.mph ? sg.mph * sg.secs / 3600 * (sg.mph < 4.3 ? 2100 : 1700) : 0), 0) / 100) * 100;
+}
 function targets(iso) {
   const p = S.profile, kg = latestWeightKg(iso);
   const bmr = 10 * kg + 6.25 * p.heightCm - 5 * p.age + (p.sex === 'f' ? -161 : 5); // Mifflin-St Jeor
   const n = planDayOf(iso), type = n ? planDay(n).type : null;
   const work = n ? workoutKcal(n, kg) : 0;
-  const tdee = Math.round(bmr * p.activity + work);
+  const steps = S.steps?.[iso] ?? null, gymSteps = n ? workoutSteps(n) : 0;
+  let daily, everyday = null, stepKcal = 0;
+  if (steps != null) { everyday = Math.max(0, steps - gymSteps); stepKcal = Math.round(everyday * KCAL_PER_STEP_KG * kg); daily = bmr * 1.2 + stepKcal; }
+  else daily = bmr * p.activity;
+  const tdee = Math.round(daily + work);
   let deficit = p.deficit, why = '';
   if (n === 34 || n === 35) { deficit = 0; why = 'Race week fuel: eat at maintenance today.'; }
   else if (HARD.includes(type) || (n && planDay(n).hard)) { deficit = Math.round(p.deficit / 2); why = 'Hard session: half deficit so the workout is fuelled. Carbs before, protein after.'; }
   const floor = p.sex === 'f' ? 1200 : 1500;
   const target = Math.max(floor, Math.round((tdee - deficit) / 10) * 10);
-  return { bmr: Math.round(bmr), work, tdee, deficit, target, protein: Math.round(kg * LB * 0.7), why, n, type, floorHit: target === floor && tdee - deficit < floor };
+  return { bmr: Math.round(bmr), work, tdee, deficit, target, steps, gymSteps, everyday, stepKcal, protein: Math.round(kg * LB * 0.7), why, n, type, floorHit: target === floor && tdee - deficit < floor };
 }
 const foodOf = iso => S.food[iso] || [];
 const eatenOf = iso => foodOf(iso).reduce((a, f) => a + f.kcal, 0);
@@ -1688,12 +1706,21 @@ function renderFuel() {
   $('fxProt').textContent = `${prot} / ${tg.protein} g`;
   $('fxProtBar').style.width = Math.min(100, prot / tg.protein * 100) + '%';
   $('fxProtNote').textContent = pLeft <= 0 ? '✓ Protein goal hit.' : `${pLeft} g to go — e.g. a chicken breast ≈ 30 g, Greek yogurt cup ≈ 15–20 g, 3 eggs ≈ 18 g, protein shake ≈ 25 g.`;
+  // Steps
+  const goal = S.profile.stepGoal || 7500, stp = tg.steps;
+  $('fxSteps').textContent = stp != null ? `${fmtK(stp)} / ${fmtK(goal)}` : `goal ${fmtK(goal)}`;
+  $('fxStepBar').style.width = stp != null ? Math.min(100, stp / goal * 100) + '%' : '0%';
+  if (document.activeElement?.id !== 'inSteps') $('inSteps').value = stp ?? '';
+  $('fxStepNote').textContent = stp == null ? 'Enter your step count (update it anytime) — it replaces the "on feet some" guess with your real activity.'
+    : `${stp >= goal ? '✓ Step goal hit. ' : `${fmtK(goal - stp)} to your goal — a 10 min walk ≈ 1,000 steps. `}Everyday steps add ${fmtK(tg.stepKcal)} kcal${tg.gymSteps ? ` (≈${fmtK(tg.gymSteps)} gym steps not double-counted)` : ''}.`;
   // How the target is set
   const act = S.profile.activity, actName = { 1.2: 'desk job', 1.375: 'on feet some', 1.55: 'active job' }[act] || 'daily life';
   const why = tg.deficit === 0 ? 'test fuel day: no deficit' : tg.deficit < S.profile.deficit ? `hard day: half of your ${fmtK(S.profile.deficit)}` : 'your daily deficit';
   $('fxBreak').innerHTML = [
     ['Resting burn (age, height, weight)', fmtK(tg.bmr)],
-    [`Daily life (${actName})`, '+' + fmtK(Math.round(tg.bmr * (act - 1)))],
+    ...(tg.steps != null ? [['Basic daily life', '+' + fmtK(Math.round(tg.bmr * 0.2))],
+      [`Everyday steps (${fmtK(tg.steps)}${tg.gymSteps ? ` − ~${fmtK(tg.gymSteps)} at the gym` : ''})`, '+' + fmtK(tg.stepKcal)]]
+      : [[`Daily life (${actName}, estimate — log steps to replace)`, '+' + fmtK(Math.round(tg.bmr * (act - 1)))]]),
     [tg.n ? `Today's session (${esc(TYPES[tg.type].name.toLowerCase())})` : 'Training', tg.work ? '+' + fmtK(tg.work) : '+0'],
     ['<b>= Estimated burn</b>', `<b>${fmtK(tg.tdee)}</b>`],
     [`Deficit (${why})`, '−' + fmtK(tg.deficit)],
@@ -1761,7 +1788,7 @@ function renderWeek() {
 function renderProfile() {
   const p = S.profile, imp = imperial();
   $('pUnits').value = p.units; $('pSex').value = p.sex; $('pAge').value = p.age;
-  $('pActivity').value = String(p.activity); $('pDeficit').value = String(p.deficit);
+  $('pActivity').value = String(p.activity); $('pStepGoal').value = String(p.stepGoal || 7500); $('pDeficit').value = String(p.deficit);
   $('pHtImp').style.display = imp ? '' : 'none'; $('pHtMet').style.display = imp ? 'none' : '';
   const inches = p.heightCm / 2.54;
   if (document.activeElement?.id !== 'pFt') $('pFt').value = Math.floor(inches / 12);
@@ -1772,7 +1799,14 @@ function renderProfile() {
   $('inWeightLbl').textContent = `Weight (${wUnit()})`;
 }
 
+function saveSteps() {
+  const v = $('inSteps').value.trim(); S.steps ||= {};
+  if (v === '') delete S.steps[fuelDate]; else { const n = Math.round(+v); if (!(n >= 0 && n <= 80000)) { toast('Enter a step count like 8400'); return; } S.steps[fuelDate] = n; }
+  save(); $('inSteps').blur(); renderFuel(); toast(v === '' ? 'Steps cleared' : `Steps saved · target updated`);
+}
 function initFuel() {
+  $('stepsSave').onclick = saveSteps;
+  $('inSteps').addEventListener('keydown', e => { if (e.key === 'Enter') saveSteps(); });
   $('fuelPrev').onclick = () => { const d = parseISO(fuelDate); d.setDate(d.getDate() - 1); fuelDate = fmtISO(d); renderFuel(); };
   $('fuelNext').onclick = () => { const d = parseISO(fuelDate); d.setDate(d.getDate() + 1); if (fmtISO(d) <= todayISO()) { fuelDate = fmtISO(d); renderFuel(); } };
   $('fMeal').innerHTML = MEALS.map(m => `<option>${m}</option>`).join('');
@@ -1790,6 +1824,7 @@ function initFuel() {
   $('pSex').onchange = e => setP('sex', e.target.value);
   $('pAge').onchange = e => { const v = parseInt(e.target.value, 10); if (v >= 14 && v <= 90) setP('age', v); else renderProfile(); };
   $('pActivity').onchange = e => setP('activity', +e.target.value);
+  $('pStepGoal').onchange = e => setP('stepGoal', +e.target.value);
   $('pDeficit').onchange = e => setP('deficit', +e.target.value);
   const htImp = () => { const ft = +$('pFt').value || 0, inch = +$('pIn').value || 0, cm = (ft * 12 + inch) * 2.54; if (cm > 120 && cm < 230) setP('heightCm', +cm.toFixed(1)); };
   $('pFt').onchange = htImp; $('pIn').onchange = htImp;
@@ -1865,6 +1900,7 @@ function renderSnap() {
         <div><b>${x.prot}<small>/${x.tg.protein}g</small></b><span>protein</span></div>
       </div>
       <div class="sn-bar"><i style="width:${pct}%;${left < 0 ? 'background:var(--amber)' : ''}"></i></div>
+      ${x.tg.steps != null ? `<div class="sn-note">👟 ${fmtK(x.tg.steps)} steps (goal ${fmtK(S.profile.stepGoal || 7500)})</div>` : ''}
       ${x.foods.length ? `<ul class="sn-kv">${meals}</ul><div class="sn-note">${def >= 0 ? `Deficit so far ${fmtK(def)} kcal` : `Surplus ${fmtK(-def)} kcal`} · planned ${fmtK(x.tg.deficit)}</div>` : `<div class="sn-note">Nothing logged yet · planned deficit ${fmtK(x.tg.deficit)} kcal</div>`}
     </div>
 
@@ -1895,6 +1931,7 @@ function snapText() {
   } else if (x.tot.secs && x.dd.checks.workout) lines.push(`⏱ ${mmss(x.tot.secs)} · ${x.tot.mi.toFixed(1)} mi${x.tot.run ? ` · ${Math.round(x.tot.run / 60)} min running` : ''}`);
   x.tests.forEach(t => lines.push(`⏱ ${PFA[t.e].name}: ${fmtVal(t.e, t.v)} (${t.g || 'not yet'})`));
   lines.push(`🍽 ${fmtK(x.eaten)} / ${fmtK(x.tg.target)} kcal · protein ${x.prot}/${x.tg.protein} g`);
+  if (x.tg.steps != null) lines.push(`👟 ${fmtK(x.tg.steps)} steps`);
   if (recap) lines.push(CHECKS.map(c => `${x.dd.checks[c.id] ? '✓' : '✗'} ${c.main}`).join('\n'));
   lines.push(`📈 ${x.done}/35 sessions · streak ${x.streak} · ${x.passing}/5 events passing · ${x.daysLeft > 0 ? x.daysLeft + ' days to test' : 'test day'}`);
   return lines.join('\n');
