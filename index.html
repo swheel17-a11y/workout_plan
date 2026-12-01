@@ -430,6 +430,7 @@
             <div class="coach-cue" id="wCue"></div>
           </div>
           <div class="alert-banner" id="paceNote"></div>
+          <div class="alert-banner" id="testNote"></div>
 
           <div class="treadmill-deck" id="deck">
             <div class="deck-top">
@@ -669,7 +670,7 @@
           <li><strong>Yellow:</strong> drop one rep or 20% of the time. Easy stays easy.</li>
           <li><strong>Red:</strong> skip the hard work. 20 min walk or rest; push the session one day.</li>
           <li><strong>Pain that changes your stride</strong> = stop. Sore is fine, sharp is not.</li>
-          <li><strong>Shin, knee or foot pain still there the next morning</strong> = swap the next run for a brisk walk or bike. Two missed days beats six weeks hurt.</li>
+          <li><strong>Shin, knee, foot or Achilles pain still there the next morning</strong> (or Achilles stiff first thing) = swap the next run or ruck for bike or elliptical. Daily: 2 × 15 toe raises + 2 × 15 slow heel drops. Two missed days beats six weeks hurt.</li>
           <li><strong>Stop and get checked</strong> for chest pain or pressure, dizziness, fainting, or a racing or irregular heartbeat that doesn't settle with rest.</li>
         </ul>
       </div>
@@ -788,11 +789,13 @@ const half = v => Math.max(1, Math.round(v * 0.5));
 const sixty = v => Math.max(1, Math.ceil(v * 0.6));
 function pullA(P) {
   if (P === 0) return 'Pull-ups: assisted pull-up machine 4 × 6 (set it so rep 6 is hard) + 3 slow negatives (jump to the top, lower for 5 s)';
-  if (P < 5) return `Pull-ups: 6 × ${half(P)}, 90 s rest + 2 slow negatives (5 s down)`;
+  if (P <= 2) return 'Pull-ups: 5 × 1 clean rep, 90 s rest + 3 slow negatives (jump to the top, lower for 5 s) + assisted machine 3 × 6–8';
+  if (P < 5) return `Pull-ups: 6 × ${half(P)}, 90 s rest + 2 slow negatives (5 s down) + assisted machine 2 × 8`;
   return `Pull-ups: 5 × ${sixty(P)}, 90 s rest`;
 }
 function pullB(P) {
   if (P === 0) return 'Pull-ups: assisted machine 3 × 8 + 3 × max flexed-arm hang (chin over bar)';
+  if (P <= 2) return 'Pull-ups: 4 × 1 clean rep + 3 × max flexed-arm hang (chin over bar) + assisted machine 3 × 8';
   const top = Math.min(Math.max(2, P - 1), 5);
   return `Pull-ups ladder: ${Array.from({ length: top }, (_, i) => i + 1).join('-')} reps, rest 30–60 s between rungs, repeat the ladder 3 times`;
 }
@@ -803,11 +806,11 @@ function upperA() {
 function upperB() {
   const m = maxes();
   return [pullB(m.pull), `Push-ups: 3 × ${sixty(m.push)}, 90 s rest`, `Sit-ups (test form, up to the knees): 3 × ${sixty(m.sit)}`, 'Plank: 3 × 30–45 s',
-    'Shins & calves: 3 × 15 calf raises + 3 × 15 toe raises (back against a wall, lift your toes)', ...(m.logged ? [] : ['(Reps are estimates until you log your baseline test on Day 3.)'])];
+    'Shins & Achilles: 3 × 15 toe raises (back against a wall, lift your toes) + 3 × 15 slow heel drops off a step', ...(m.logged ? [] : ['(Reps are estimates until you log your baseline test on Day 3.)'])];
 }
 const situps = (sets = 4) => () => { const m = maxes(); return `Sit-ups (test form): ${sets} × ${half(m.sit)}, 60 s rest + 2 × 30 s hollow hold`; };
 const upperLight = () => { const m = maxes(); return [`Light upper: 2 × ${half(m.pull) || 'assisted 5'} pull-ups · 2 × ${half(m.push)} push-ups · 2 × ${half(m.sit)} sit-ups — easy, no straining`]; };
-const gtg = () => { const m = maxes(); return m.pull ? `${Math.max(1, Math.floor(m.pull / 2))} pull-ups + ${Math.max(5, Math.floor(m.push / 2))} push-ups, 3–5 times through the day` : `${Math.max(5, Math.floor(m.push / 2))} push-ups + a 10–20 s chin-over-bar hang, 3–5 times through the day`; };
+const gtg = () => { const m = maxes(); if (m.pull >= 1 && m.pull <= 2) return `1 clean pull-up (or a 5 s negative) + ${Math.max(5, Math.floor(m.push / 2))} push-ups, 4–6 times through the day`; return m.pull ? `${Math.max(1, Math.floor(m.pull / 2))} pull-ups + ${Math.max(5, Math.floor(m.push / 2))} push-ups, 3–5 times through the day` : `${Math.max(5, Math.floor(m.push / 2))} push-ups + a 10–20 s chin-over-bar hang, 3–5 times through the day`; };
 
 const seg = (label, secs, kind, mph, met) => ({ label, secs, kind, mph, met });
 const warm = () => [seg('Warm-up walk', 300, 'warm', SPD.brisk), seg('Warm-up jog', 300, 'warm', 4.6)];
@@ -873,7 +876,9 @@ const PLAN = [
   { type: 'aerobic', short: 'Tests', title: 'Run/walk + baseline strength test', dur: '50 min', specs: ['Run 4.6–4.8 mph', 'Pull · push · sit test'],
     steps: ['5 min brisk walk', '8 × 2:00 easy run, 1:00 walk', '5 min walk', 'Baseline test, 3–5 min rest between: max pull-ups (dead hang, chin over bar, no swinging) · push-ups in 1 min · sit-ups in 1 min', LOG],
     cue: 'These three numbers set every upper-body session in the plan.', timer: [walkWarm(), ...rw(8, 120, 60), cool()], test: true },
-  ruckDay(20, 2, 3.6, UA, 'First ruck: easy pace, get used to the pack. Stop if your shins get sharp, not just tired.'),
+  { type: 'crosstrain', short: 'Bike+UA', title: 'Bike or elliptical 25 min + Upper A', dur: '55 min', specs: ['Low impact', 'Shins recover'], steps: [],
+    dyn: () => ['25 min bike or elliptical, moderate — breathing harder, still able to talk', 'Then Upper A:', ...upperA(), 'Shins & Achilles: 2 × 15 toe raises + 2 × 15 slow heel drops off a step'],
+    cue: 'Rucking starts once you can walk 30 min at 3.5 mph without your shins burning.', timer: [seg('Bike / elliptical', 1500, 'easy', null, 6.5)] },
   { type: 'aerobic', short: 'RW 6×3', title: 'Run/walk: 6 × (3 min run / 1 min walk)', dur: '34 min', specs: ['Run 4.8 mph'],
     steps: ['5 min brisk walk', '6 × 3:00 easy run, 1:00 walk', '5 min walk'], cue: 'Easy means full sentences.', timer: [walkWarm(), ...rw(6, 180, 60), cool()] },
   upperDay('Legs rest today. Pull-ups are the event most likely to come back fast for you.'),
@@ -882,7 +887,7 @@ const PLAN = [
   // Week 2 (Sat Dec 5 – Fri Dec 11)
   { type: 'engine', short: 'Long 3×8', title: 'Long run/walk: 3 × (8 min / 1½ min)', dur: '38 min', specs: ['Run 4.7 mph'],
     steps: ['5 min brisk walk', '3 × 8:00 easy run, 1:30 walk', '5 min walk'], cue: 'Time on your feet. Slow is fine.', timer: [walkWarm(), ...rw(3, 480, 90, 4.7), cool()] },
-  ruckDay(25, 2.5, 3.7, null, 'Longer ruck. Keep a steady rhythm; drink water.', { hard: true }),
+  ruckDay(20, 2.5, 3.6, null, 'First ruck: easy pace, get used to the pack. Shins burning? Slow down; sharp pain = stop.', { hard: true }),
   { type: 'vo2', short: '8×1′ GP', title: 'Fast run: 8 × 1 min @ 6.2 mph + sit-ups', dur: '45 min', specs: ['6.2 mph = 9:41/mi', '1:30 walk'],
     steps: [], dyn: () => [W, '8 × 1:00 at 6.2 mph, 1:30 walk', '5 min walk', situps()()], cue: 'Mile pace for Jan 1. Short doses now.', timer: [...warm(), ...gp(8, 60, 90), cool()] },
   ruckDay(25, 2, 3.8, UA, 'Brisk ruck, then upper body.'),
@@ -892,28 +897,32 @@ const PLAN = [
   rest('Recover for the checkpoint.'),
 
   // Week 3 (Sat Dec 12 – Fri Dec 18)
-  { type: 'trial', short: 'Retest', title: 'Checkpoint: mile + pull/push/sit retest', dur: '55 min', specs: ['Run it all', 'Compare to Week 1'],
-    steps: [W, 'Mile: start 5.6–5.8 mph, hold it, speed up for the last ¼', '10 min walk/rest', 'Max pull-ups · push-ups 1 min · sit-ups 1 min (3–5 min rest between)', LOG],
-    cue: 'Upper-body sessions rescale from these numbers automatically.', timer: ttTimer() },
+  { type: 'trial', short: 'Mile test', title: 'Checkpoint mile test', dur: '35 min', specs: ['Run it all', 'Compare to Day 1'],
+    steps: [W, '2 min walk', 'Mile: start 5.6–5.8 mph, hold it, speed up for the last ¼', LOG, '8 min walk cool-down'],
+    cue: 'Even pace beats a fast start. Goal-pace speed resets from this result.', timer: ttTimer() },
   ruckDay(30, 3, 3.8, null, 'First full 3 miles. Pace check: each mile ≈ 15:47.', { hard: true }),
   { type: 'vo2', short: '6×2′ GP', title: 'Fast run: 6 × 2 min @ 6.2 mph + sit-ups', dur: '48 min', specs: ['6.2 mph', '1:30 walk'],
     steps: [], dyn: () => [W, '6 × 2:00 at 6.2 mph, 1:30 walk', '5 min walk', situps()()], cue: 'Twelve minutes at goal pace.', timer: [...warm(), ...gp(6, 120, 90), cool()] },
   ruckDay(35, 2, 3.9, UA, 'Heavier and faster. Lean slightly forward from the ankles.'),
   { type: 'aerobic', short: '20′ run', title: 'Easy 20 min nonstop run', dur: '30 min', specs: ['4.6–4.8 mph'],
     steps: ['5 min brisk walk', '20 min easy run — slow down rather than stop', '5 min walk'], cue: 'Your first 20 nonstop.', timer: [walkWarm(), easy(20, 4.7), cool()] },
-  upperDay('Legs off.'),
+  { type: 'trial', short: 'Tests', title: 'Strength retest: pull-ups, push-ups, sit-ups', dur: '35 min', specs: ['Pull · push · sit', 'Legs off'],
+    steps: ['10 min warm-up: easy bike, arm circles, 1 easy pull-up, 10 easy push-ups', 'Max pull-ups (dead hang, chin over bar, no swinging)', '5 min rest', 'Push-ups: 1 minute', '5 min rest', 'Sit-ups: 1 minute', LOG, 'Then shins & Achilles: 2 × 15 toe raises + 2 × 15 heel drops'],
+    cue: 'Every upper-body session rescales from these numbers.', timer: [], test: true, burn: { met: 4, min: 35 } },
   rest('Peak week next.'),
 
   // Week 4 (Sat Dec 19 – Fri Dec 25)
-  { type: 'engine', short: '25′+test', title: 'Easy 25 min run + pull/push/sit practice test', dur: '50 min', specs: ['4.7 mph', 'Practice test'],
-    steps: ['5 min walk', '25 min easy run', '10 min rest', 'Practice test: max pull-ups · push-ups 1 min · sit-ups 1 min', LOG], cue: 'Treat the practice test like the real thing: same form, same rest.', timer: [walkWarm(), easy(25, 4.7), cool()], test: true },
+  { type: 'engine', short: '25′ run', title: 'Long: 25 min nonstop easy run', dur: '35 min', specs: ['4.6–4.8 mph'],
+    steps: ['5 min brisk walk', '25 min easy run — slow down rather than stop', '5 min walk'], cue: 'Longest run yet. Easy pace.', timer: [walkWarm(), easy(25, 4.7), cool()] },
   ruckDay(45, 3, 4.1, null, 'FULL RUN-THROUGH: 45 lb, 3 miles. Aim for each mile in ≤ 14:45 (43:54 total). Log your time in Test results.', { hard: true, short: 'RUCK 45', test: true }),
   { type: 'vo2', short: '5×3′ GP', title: 'Fast run: 5 × 3 min @ 6.2 mph + sit-ups', dur: '50 min', specs: ['6.2 mph', '2 min walk'],
     steps: [], dyn: () => [W, '5 × 3:00 at 6.2 mph, 2:00 walk', '5 min walk', situps(3)()], cue: 'Easy legs after yesterday? Drop one rep.', timer: [...warm(), ...gp(5, 180, 120), cool()] },
   ruckDay(40, 2, 4.1, UA, 'Test pace with nearly full weight.'),
   { type: 'aerobic', short: '20′+P', title: 'Easy 20 min + 4 pickups', dur: '35 min', specs: ['4.7 mph', '4 × 30 s @ 6.6'],
     steps: ['5 min walk', '20 min easy run', '4 × 30 s at 6.6 mph, 1:30 walk', '5 min walk'], cue: 'Quick feet on the pickups.', timer: [walkWarm(), easy(20, 4.7), seg('Walk', 90, 'rest', SPD.walk), ...pickups(4), cool()] },
-  upperDay('Christmas Eve — last full upper session.'),
+  { type: 'trial', short: 'Tests', title: 'Practice test: pull-ups, push-ups, sit-ups', dur: '35 min', specs: ['Pull · push · sit', 'Legs off'],
+    steps: ['10 min warm-up: easy bike, arm circles, 1 easy pull-up, 10 easy push-ups', 'Max pull-ups (dead hang, chin over bar, no swinging)', '5 min rest', 'Push-ups: 1 minute', '5 min rest', 'Sit-ups: 1 minute', LOG, 'Then shins & Achilles: 2 × 15 toe raises + 2 × 15 heel drops'],
+    cue: 'Christmas Eve dress rehearsal: same form and rest as the real test.', timer: [], test: true, burn: { met: 4, min: 35 } },
   rest('Christmas — full rest.'),
 
   // Week 5 (Sat Dec 26 – Fri Jan 1)
@@ -1056,6 +1065,8 @@ function renderToday() {
   $('wSpecs').innerHTML = [d.dur !== '—' ? '⏱ ' + d.dur : null, ...d.specs].filter(Boolean).map(s => `<span class="spec-chip">${esc(s)}</span>`).join('');
   $('wSteps').innerHTML = (d.dyn ? d.dyn() : d.steps).map(s => `<li>${esc(s)}</li>`).join('');
   $('wCue').textContent = '💬 ' + d.cue;
+  const tn = $('testNote'), isTest = d.test || d.type === 'trial' || d.type === 'raceday';
+  tn.className = 'alert-banner' + (isTest ? ' show-yellow' : ''); tn.textContent = isTest ? '📋 Test today — log your results in "Test results" (below on phones). Don\'t add extra workouts on test days.' : '';
   const adj = paceAdj(sel), pn = $('paceNote');
   pn.className = 'alert-banner'; pn.textContent = '';
   if (adj.off !== 0 && d.type === 'vo2') {
