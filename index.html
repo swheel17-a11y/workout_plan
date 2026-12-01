@@ -349,6 +349,12 @@
   .scan-frame { position: absolute; left: 12%; right: 12%; top: 30%; bottom: 30%; border: 3px solid var(--emerald); border-radius: 10px; box-shadow: 0 0 0 999px rgba(0,0,0,.35); pointer-events: none; }
   .scan-row { display: flex; gap: 8px; align-items: stretch; }
   .scan-row .input-field { flex: 1; }
+  [hidden] { display: none !important; }
+  .adjust { margin: 0 0 14px; padding: 10px 12px; border: 1px dashed var(--border-subtle); border-radius: var(--radius-md); background: var(--bg-base); }
+  .adj-state { font-size: .8rem; font-weight: 700; color: var(--text-muted); margin-bottom: 8px; }
+  .adj-row { display: flex; gap: 8px; margin-bottom: 8px; } .adj-row:last-child { margin-bottom: 0; }
+  .adj-row .input-field { flex: 1; min-width: 0; font-size: 15px; padding: 8px 10px; }
+  .adj-pain { display: flex; flex-wrap: wrap; gap: 6px; }
   /* Responsive */
   @media (max-width: 820px) {
     .mission-grid, .playbook-grid { grid-template-columns: 1fr; }
@@ -437,6 +443,29 @@
           </div>
           <div class="alert-banner" id="paceNote"></div>
           <div class="alert-banner" id="testNote"></div>
+          <div class="adjust" id="adjustBox">
+            <div class="adj-state" id="adjState"></div>
+            <div class="adj-row">
+              <select class="input-field" id="adjSwap" aria-label="Swap session"></select>
+              <button class="toggle-chip" id="adjEasy" aria-pressed="false">Easier version</button>
+            </div>
+            <div class="adj-row">
+              <select class="input-field" id="adjMove" aria-label="Swap with another day"></select>
+              <button class="sm-btn" id="adjReset" hidden>Undo changes</button>
+            </div>
+            <div class="lbl" style="margin:10px 0 6px">Sore today?</div>
+            <div class="adj-pain" role="group" aria-label="Sore today">
+              <button class="toggle-chip" data-pain="shins" aria-pressed="false">Shins</button>
+              <button class="toggle-chip" data-pain="Achilles" aria-pressed="false">Achilles</button>
+              <button class="toggle-chip" data-pain="knee" aria-pressed="false">Knee</button>
+              <button class="toggle-chip" data-pain="foot" aria-pressed="false">Foot</button>
+            </div>
+            <div class="alert-banner show-yellow" id="painNote" hidden style="margin-top:10px">
+              <div id="painMsg"></div>
+              <div class="adj-row" style="margin-top:8px"><button class="sm-btn" id="painBike">Swap to bike</button><button class="sm-btn" id="painEasy">Easier version</button></div>
+              <div style="margin-top:6px;font-weight:500">Sharp pain, swelling or limping = stop and get it checked.</div>
+            </div>
+          </div>
 
           <div class="treadmill-deck" id="deck">
             <div class="deck-top">
@@ -727,6 +756,10 @@
           <div class="input-group"><label for="raceDate">Race date (Day 35)</label><input class="input-field" id="raceDate" type="date"></div>
           <div class="input-group"><label for="baseBpm">Default cadence</label><input class="input-field" id="baseBpm" type="number" inputmode="numeric" min="140" max="200"></div>
         </div>
+        <div class="form-row-2">
+          <div class="input-group"><label for="kRuck">All rucks</label><select class="input-field" id="kRuck"><option value="-10">−10 lb</option><option value="-5">−5 lb</option><option value="0">As planned</option><option value="5">+5 lb</option></select></div>
+          <div class="input-group"><label for="kPace">Fast-run speeds</label><select class="input-field" id="kPace"><option value="-0.4">−0.4 mph</option><option value="-0.2">−0.2 mph</option><option value="0">As planned</option><option value="0.2">+0.2 mph</option><option value="0.4">+0.4 mph</option></select></div>
+        </div>
         <div class="card-note">Day 1 is <b id="startDateTxt"></b> and race day is <b id="raceDateTxt"></b>. Change the race date to move the whole plan.</div>
       </div>
     </div>
@@ -906,7 +939,7 @@ const ruckDay = (lb, miles, mph, extra, cue, more = {}) => ({
   specs: [`${mph} mph · ${paceTxt(mph)}`, `Finish ≈ ${clk(secsFor(miles, mph))}`, 'Outside or treadmill 0–1%'],
   steps: [`Ruck ${miles} miles with ${lb} lb at ${mph} mph (${paceTxt(mph)}) — pack high and tight`, 'Fast walk only, no jogging. Shorten your stride if your shins burn.'],
   dyn: extra ? () => [`Ruck ${miles} miles with ${lb} lb at ${mph} mph (${paceTxt(mph)})`, 'Then, after 10 min rest, ' + extra.name + ':', ...extra.fn()] : null,
-  cue, timer: [rk(miles, mph, lb)], ...more,
+  cue, timer: [rk(miles, mph, lb)], ...more, ruck: { lb, miles, mph, extra, cue, more },
 });
 const UA = { name: 'Upper A', fn: upperA };
 const upperDay = (cue, extra = []) => ({ type: 'upper', short: 'Upper B', title: 'Upper B + core + shins', dur: '40 min', specs: ['Gym', 'Legs off'], steps: [], dyn: () => [...extra, ...upperB()], cue, timer: [], burn: { met: 5, min: 40 } });
@@ -999,6 +1032,89 @@ const CHECKS = [
   { id: 'fuel', main: 'Hit your calories + protein', sub: () => '~3 L water; protein at every meal' },
 ];
 
+const noShort = ({ short, ...rest } = {}) => rest;
+/* ---------- Plan controls: swaps, easier versions, moves, global knobs ---------- */
+const SWAPS = {
+  bike:  { label: 'Bike / elliptical 25 min', make: () => ({ type: 'crosstrain', short: 'Bike', title: 'Bike or elliptical 25 min', dur: '35 min', specs: ['Low impact', 'Swapped'],
+    steps: ['25 min bike or elliptical, moderate — breathing harder, still able to talk', 'Shins & Achilles: 2 × 15 toe raises + 2 × 15 slow heel drops'], cue: 'Swapped to protect your legs: same engine work, no pounding.', timer: [seg('Bike / elliptical', 1500, 'easy', null, 6.5)] }) },
+  walk:  { label: 'Easy flat walk 30 min', make: () => ({ type: 'crosstrain', short: 'Walk 30', title: 'Easy flat walk 30 min', dur: '30 min', specs: ['3.0–3.5 mph', '0% incline', 'Swapped'],
+    steps: ['30 min easy walk, flat, short steps', 'Shins & Achilles: 2 × 15 toe raises + 2 × 15 slow heel drops'], cue: 'Keeps you moving without stressing anything.', timer: [easy(30, 3.3, 'Easy walk')] }) },
+  upper: { label: 'Upper B (no legs)', make: () => ({ ...upperDay('Swapped to an upper-body day — legs rest.') }) },
+  rest:  { label: 'Rest', make: () => rest('Swapped to rest. Recovery is training.') },
+};
+const modsOf = n => (S.mods ||= {})[n] || {};
+const srcOf = n => modsOf(n).from || n;
+function easier(d) {
+  if (d.ruck) { const r = d.ruck; return { ...ruckDay(Math.max(0, r.lb - 5), r.miles, +(r.mph - 0.1).toFixed(1), r.extra, r.cue, noShort(r.more)), easy: true }; }
+  const timer = d.timer.map(sg => sg.kind === 'work' && sg.mph >= 5.8 && !/MILE/.test(sg.label) ? { ...sg, mph: +(sg.mph - 0.3).toFixed(1) }
+    : (sg.kind === 'easy' || (sg.kind === 'work' && !/MILE/.test(sg.label))) ? { ...sg, secs: Math.round(sg.secs * 0.8 / 5) * 5 } : sg);
+  const note = d.timer.length ? 'Easier version: fast parts 0.3 mph slower, runs 20% shorter — follow the timer.' : 'Easier version: one less set of everything, stop 2–3 reps short of failure.';
+  const steps = d.dyn ? null : [note, ...d.steps];
+  return { ...d, timer, steps: steps || d.steps, dyn: d.dyn ? () => [note, ...d.dyn()] : null, title: d.title + ' (easier)', easy: true };
+}
+function planDay(n) {
+  const m = modsOf(n), src = PLAN[srcOf(n) - 1];
+  if (!src) return PLAN[n - 1];
+  let d = src;
+  if (src.ruck && S.ruckAdj) { const r = src.ruck; d = ruckDay(Math.max(0, r.lb + S.ruckAdj), r.miles, r.mph, r.extra, r.cue, noShort(r.more)); }
+  if (m.swap && SWAPS[m.swap]) d = { ...SWAPS[m.swap].make(), swappedFrom: src.title };
+  else if (m.easy) d = easier(d);
+  if (m.from && m.from !== n) d = { ...d, movedFrom: m.from };
+  return d;
+}
+const modKey = n => JSON.stringify([modsOf(n), S.ruckAdj || 0, S.paceManual || 0]);
+function setMod(n, patch) {
+  const m = { ...modsOf(n), ...patch };
+  Object.keys(m).forEach(k => { if (m[k] == null || m[k] === false) delete m[k]; });
+  if (Object.keys(m).length) S.mods[n] = m; else delete S.mods[n];
+  save();
+}
+function moveDay(a, b) {
+  const sa = srcOf(a), sb = srcOf(b);
+  setMod(a, { from: sb === a ? null : sb }); setMod(b, { from: sa === b ? null : sa });
+}
+function renderAdjust() {
+  const n = sel, m = modsOf(n), d = planDay(n), src = PLAN[srcOf(n) - 1];
+  $('adjSwap').innerHTML = `<option value="">${m.swap ? 'Undo swap (back to plan)' : 'Swap session…'}</option>` + Object.entries(SWAPS).map(([k, v]) => `<option value="${k}"${m.swap === k ? ' selected' : ''}>${v.label}</option>`).join('');
+  $('adjEasy').setAttribute('aria-pressed', !!m.easy); $('adjEasy').disabled = !!m.swap;
+  const opts = [];
+  for (let k = Math.max(1, n - 6); k <= Math.min(35, n + 6); k++) if (k !== n) opts.push(`<option value="${k}">Day ${k} · ${fmtDate(dateOf(k))} · ${esc(PLAN[srcOf(k) - 1].short)}</option>`);
+  $('adjMove').innerHTML = `<option value="">Swap with another day…</option>` + opts.join('');
+  const bits = [];
+  if (m.swap) bits.push(`Swapped from “${src.title}”`);
+  if (m.easy) bits.push('Easier version');
+  if (m.from && m.from !== n) bits.push(`Moved from Day ${m.from}`);
+  if (src.ruck && S.ruckAdj) bits.push(`Ruck weight ${S.ruckAdj > 0 ? '+' : '−'}${Math.abs(S.ruckAdj)} lb (plan-wide)`);
+  $('adjState').textContent = bits.length ? '✎ ' + bits.join(' · ') : 'Session as planned.';
+  $('adjReset').hidden = !(m.swap || m.easy || m.from);
+  // Pain check → offer the safe swap
+  const pain = dayData(n).pain || [];
+  document.querySelectorAll('[data-pain]').forEach(b => b.setAttribute('aria-pressed', pain.includes(b.dataset.pain)));
+  const legsDay = ['aerobic', 'engine', 'vo2', 'ruck'].includes(d.type) || (d.type === 'trial' && d.timer.length);
+  const pn = $('painNote');
+  if (pain.length && legsDay && !m.swap) {
+    pn.hidden = false;
+    $('painMsg').textContent = `Sore ${pain.join(' + ')}: today has running or rucking. Swap to the bike, or take the easier version if it's only mild tightness that loosens up.`;
+  } else pn.hidden = true;
+}
+function initAdjust() {
+  S.mods ||= {};
+  $('adjSwap').onchange = e => { setMod(sel, { swap: e.target.value || null, easy: null }); afterMod(e.target.value ? `Swapped to ${SWAPS[e.target.value].label}` : 'Back to the planned session'); };
+  $('adjEasy').onclick = () => { const on = !modsOf(sel).easy; setMod(sel, { easy: on || null }); afterMod(on ? 'Easier version on' : 'Full session'); };
+  $('adjMove').onchange = e => { const k = +e.target.value; if (!k) return; moveDay(sel, k); afterMod(`Swapped sessions with Day ${k}`); };
+  $('adjReset').onclick = () => { const f = modsOf(sel).from; if (f && f !== sel) moveDay(sel, f); setMod(sel, { swap: null, easy: null }); afterMod('Back to the plan'); };
+  document.querySelectorAll('[data-pain]').forEach(b => b.onclick = () => {
+    const dd = dayData(sel), p = new Set(dd.pain || []); p.has(b.dataset.pain) ? p.delete(b.dataset.pain) : p.add(b.dataset.pain);
+    if (p.size) dd.pain = [...p]; else delete dd.pain; save(); renderAdjust();
+  });
+  $('painBike').onclick = () => { setMod(sel, { swap: 'bike', easy: null }); afterMod('Swapped to bike / elliptical'); };
+  $('painEasy').onclick = () => { setMod(sel, { easy: true }); afterMod('Easier version on'); };
+  $('kRuck').onchange = e => { S.ruckAdj = +e.target.value || 0; save(); afterMod(S.ruckAdj ? `All rucks ${S.ruckAdj > 0 ? '+' : ''}${S.ruckAdj} lb` : 'Ruck weights as planned'); };
+  $('kPace').onchange = e => { S.paceManual = +e.target.value || 0; save(); afterMod(S.paceManual ? `Fast-run speeds ${S.paceManual > 0 ? '+' : ''}${S.paceManual} mph` : 'Fast-run speeds as planned'); };
+  $('kRuck').value = String(S.ruckAdj || 0); $('kPace').value = String(S.paceManual || 0);
+}
+function afterMod(msg) { if (T.running) stopTimer(); T.loadedFor = null; renderToday(); renderPlan(); renderKPIs(); toast(msg); }
+
 /* ---------- Storage (guarded: private mode / blocked storage must not break the app) ---------- */
 const KEY = 'sub8-mile-v1';
 const todayISO = () => fmtISO(new Date());
@@ -1011,7 +1127,7 @@ function defaultStart() {
   if (days >= 28 && days <= 60) { j.setDate(j.getDate() - 34); return fmtISO(j); }
   return todayISO();
 }
-function defaults() { return { version: 2, start: defaultStart(), bpm: 160, voice: true, days: {}, food: {}, barcodes: {}, profile: { ...DEFAULT_PROFILE } }; }
+function defaults() { return { version: 2, start: defaultStart(), bpm: 160, voice: true, days: {}, food: {}, barcodes: {}, mods: {}, ruckAdj: 0, paceManual: 0, profile: { ...DEFAULT_PROFILE } }; }
 let S = defaults();
 function load() {
   try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(defaults(), JSON.parse(raw)); } catch (e) {}
@@ -1020,6 +1136,7 @@ function load() {
   if (typeof S.food !== 'object' || !S.food) S.food = {};
   S.profile = Object.assign({ ...DEFAULT_PROFILE }, S.profile);
   if (typeof S.barcodes !== 'object' || !S.barcodes) S.barcodes = {};
+  if (typeof S.mods !== 'object' || !S.mods) S.mods = {};
   if (S.version < 2) { // v1 stored weight as typed (assume lb); v2 stores kg
     Object.values(S.days).forEach(d => { if (d.weight) d.weight = +(d.weight / 2.20462).toFixed(2); });
     S.version = 2;
@@ -1099,7 +1216,7 @@ function buildDaySelect() {
   PLAN.forEach((d, i) => { const o = document.createElement('option'); o.value = i + 1; o.textContent = `Day ${i + 1} · ${d.short}`; s.appendChild(o); });
 }
 function renderToday() {
-  const d = PLAN[sel - 1], dd = dayData(sel);
+  const d = planDay(sel), dd = dayData(sel);
   $('daySelect').value = sel;
   $('prevDay').disabled = sel <= 1; $('nextDay').disabled = sel >= 35;
   const wk = Math.floor((sel - 1) / 7);
@@ -1117,7 +1234,7 @@ function renderToday() {
   pn.className = 'alert-banner'; pn.textContent = '';
   if (adj.off !== 0 && d.type === 'vo2') {
     pn.classList.add('show-info');
-    pn.textContent = `Goal-pace speed ${adj.off > 0 ? 'raised +' : 'lowered '}${adj.off.toFixed(1)} mph from your Day ${adj.from} mile (${mmss(adj.t)}). The timer already uses ${(SPD.goal + adj.off).toFixed(1)} mph — run that, not the speed written above.`;
+    pn.textContent = `Goal-pace speed ${adj.off > 0 ? 'raised +' : 'lowered '}${adj.off.toFixed(1)} mph ${adj.from ? `from your Day ${adj.from} mile (${mmss(adj.t)})` : '(your setting)'}${adj.from && S.paceManual ? ` + your ${S.paceManual > 0 ? '+' : ''}${S.paceManual} setting` : ''}. The timer already uses ${(SPD.goal + adj.off).toFixed(1)} mph — run that, not the speed written above.`;
   } else if (dd.tt && (d.type === 'trial' || d.type === 'raceday')) {
     const v = verdict(dd.tt, sel); pn.classList.add(v.cls); pn.textContent = v.text;
   }
@@ -1150,13 +1267,14 @@ function renderToday() {
 
   // timer presets
   renderPresets();
+  renderAdjust();
 }
 function rhrBaseline() {
   const vals = []; for (let n = 1; n <= 35 && vals.length < 5; n++) { const v = S.days[n]?.rhr; if (v) vals.push(v); }
   return vals.length >= 3 ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
 }
 function renderReadyAlert() {
-  const dd = dayData(sel), d = PLAN[sel - 1], a = $('readyAlert');
+  const dd = dayData(sel), d = planDay(sel), a = $('readyAlert');
   const hard = ['threshold', 'vo2', 'trial', 'engine'].includes(d.type);
   const base = rhrBaseline();
   const flags = [];
@@ -1184,7 +1302,7 @@ const GENERIC = {
 let T = { key: 'today', segs: [], idx: 0, endAt: 0, left: 0, running: false, done: false };
 function renderPresets() {
   const row = $('presetRow'); row.innerHTML = '';
-  const today = PLAN[sel - 1].timer;
+  const today = planDay(sel).timer;
   const opts = [];
   if (today.length) opts.push(['today', `Day ${sel} workout`]);
   Object.entries(GENERIC).forEach(([k, v]) => opts.push([k, v.name]));
@@ -1195,7 +1313,7 @@ function renderPresets() {
     b.onclick = () => { if (T.running && !confirm('Stop the running timer?')) return; T.key = k; loadTimer(); renderPresets(); };
     row.appendChild(b);
   });
-  if (!T.running && T.loadedFor !== `${sel}:${T.key}:${paceAdj(sel).off}`) loadTimer();
+  if (!T.running && T.loadedFor !== `${sel}:${T.key}:${paceAdj(sel).off}:${modKey(sel)}`) loadTimer();
 }
 // If your latest mile trial is slower than ~8:27, hard work speeds drop to match (max 1 mph) until the next trial.
 // Goal-pace speeds move with your latest mile test vs where the plan expects you (14:00 on Day 1 → 9:45 on Day 35)
@@ -1203,17 +1321,18 @@ const expectedTT = n => 840 - (840 - GOAL.s) * (n - 1) / 34;
 function paceAdj(n) {
   let t = null, from = null;
   for (let i = n - 1; i >= 1; i--) { if (S.days[i]?.tt) { t = S.days[i].tt; from = i; break; } }
-  if (!t) return { off: 0 };
-  const off = Math.max(-0.4, Math.min(0.8, Math.round((3600 / t - 3600 / expectedTT(from)) * 10) / 10));
+  const man = S.paceManual || 0;
+  if (!t) return { off: man };
+  const off = +Math.max(-0.8, Math.min(1.0, Math.round((3600 / t - 3600 / expectedTT(from)) * 10) / 10 + man)).toFixed(1);
   return { off, from, t };
 }
 const adjSegs = (segs, off) => off ? segs.map(s => s.kind === 'work' && s.mph >= 5.8 && !/MILE/.test(s.label) ? { ...s, mph: +(s.mph + off).toFixed(1) } : s) : segs;
 function loadTimer() {
   stopTimer();
   const adj = paceAdj(sel);
-  T.segs = adjSegs(T.key === 'today' ? PLAN[sel - 1].timer : GENERIC[T.key].segs(), adj.off);
+  T.segs = adjSegs(T.key === 'today' ? planDay(sel).timer : GENERIC[T.key].segs(), adj.off);
   T.adj = adj.off;
-  T.idx = 0; T.left = T.segs[0]?.secs || 0; T.done = false; T.loadedFor = `${sel}:${T.key}:${T.adj}`;
+  T.idx = 0; T.left = T.segs[0]?.secs || 0; T.done = false; T.loadedFor = `${sel}:${T.key}:${T.adj}:${modKey(sel)}`;
   renderSegList(); drawTimer();
 }
 function renderSegList() {
@@ -1332,11 +1451,11 @@ function renderPlan() {
     let done = 0;
     let cells = '';
     for (let i = 0; i < 7; i++) {
-      const n = w * 7 + i + 1, d = PLAN[n - 1], dd = S.days[n];
+      const n = w * 7 + i + 1, d = planDay(n), dd = S.days[n];
       const isDone = !!dd?.checks?.workout; if (isDone) done++;
       const dt = dateOf(n);
       cells += `<button class="cal-cell${isDone ? ' is-done' : ''}${n === sel ? ' is-selected' : ''}${n === cur ? ' is-today' : ''}" data-day="${n}" style="--tc:${TYPES[d.type].color}" aria-label="Day ${n}, ${esc(d.title)}${isDone ? ', done' : ''}">
-        <span class="cal-top"><b>${n}</b><span>${isDone ? '✓' : (dd?.tt ? '⏱' : '')}</span></span>
+        <span class="cal-top"><b>${n}</b><span>${isDone ? '✓' : S.mods?.[n] ? '✎' : (dd?.tt ? '⏱' : '')}</span></span>
         <span class="cal-title">${esc(d.short)}</span>
         <span class="cal-foot">${dt.toLocaleDateString(undefined, { weekday: 'narrow' })} ${dt.getDate()}</span>
       </button>`;
@@ -1460,7 +1579,7 @@ function runMet(mph) {
 }
 // Net calories of the planned session (MET − 1 so the resting burn isn't counted twice)
 function workoutKcal(n, kg) {
-  const d = PLAN[n - 1]; if (!d) return 0;
+  const d = planDay(n); if (!d) return 0;
   if (d.burn) return Math.round((d.burn.met - 1) * kg * d.burn.min / 60);
   const segs = d.timer.length ? d.timer : [seg('Walk', 1200, 'easy', SPD.walk)];
   return Math.round(segs.reduce((a, s) => a + ((s.met ?? (s.mph ? runMet(s.mph) : 7)) - 1) * kg * s.secs / 3600, 0));
@@ -1474,12 +1593,12 @@ function latestWeightKg(iso) {
 function targets(iso) {
   const p = S.profile, kg = latestWeightKg(iso);
   const bmr = 10 * kg + 6.25 * p.heightCm - 5 * p.age + (p.sex === 'f' ? -161 : 5); // Mifflin-St Jeor
-  const n = planDayOf(iso), type = n ? PLAN[n - 1].type : null;
+  const n = planDayOf(iso), type = n ? planDay(n).type : null;
   const work = n ? workoutKcal(n, kg) : 0;
   const tdee = Math.round(bmr * p.activity + work);
   let deficit = p.deficit, why = '';
   if (n === 34 || n === 35) { deficit = 0; why = 'Race week fuel: eat at maintenance today.'; }
-  else if (HARD.includes(type) || (n && PLAN[n - 1].hard)) { deficit = Math.round(p.deficit / 2); why = 'Hard session: half deficit so the workout is fuelled. Carbs before, protein after.'; }
+  else if (HARD.includes(type) || (n && planDay(n).hard)) { deficit = Math.round(p.deficit / 2); why = 'Hard session: half deficit so the workout is fuelled. Carbs before, protein after.'; }
   const floor = p.sex === 'f' ? 1200 : 1500;
   const target = Math.max(floor, Math.round((tdee - deficit) / 10) * 10);
   return { bmr: Math.round(bmr), work, tdee, deficit, target, protein: Math.round(kg * LB * 0.7), why, n, type, floorHit: target === floor && tdee - deficit < floor };
@@ -1614,7 +1733,7 @@ function initFuel() {
 let snapMode = 'plan';
 const SNAP_LBL = { workout: 'Session done', gtg: 'Grease the groove', sleep: 'Sleep 7.5 h', fuel: 'Calories + protein' };
 function snapData() {
-  const n = sel, d = PLAN[n - 1], dd = dayData(n), iso = fmtISO(dateOf(n));
+  const n = sel, d = planDay(n), dd = dayData(n), iso = fmtISO(dateOf(n));
   const tg = targets(iso), foods = foodOf(iso), eaten = eatenOf(iso), prot = foods.reduce((a, f) => a + f.p, 0);
   const daysLeft = Math.round((dateOf(35) - dateOf(n)) / DAY_MS);
   let done = 0; for (let i = 1; i <= 35; i++) if (S.days[i]?.checks?.workout) done++;
@@ -1983,6 +2102,7 @@ function init() {
   initFuel();
   initSnap();
   initScanner();
+  initAdjust();
   renderAll();
   let tab = 'today'; try { tab = sessionStorage.getItem('sub8-tab') || 'today'; } catch (e) {}
   showTab(tab);
