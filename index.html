@@ -928,7 +928,7 @@ function upperB() {
 }
 const situps = (sets = 4) => () => { const m = maxes(); return `Sit-ups (test form): ${sets} × ${half(m.sit)}, 60 s rest + 2 × 30 s hollow hold`; };
 const upperLight = () => { const m = maxes(); return [`Light upper: 2 × ${half(m.pull) || 'assisted 5'} pull-ups · 2 × ${half(m.push)} push-ups · 2 × ${half(m.sit)} sit-ups — easy, no straining`]; };
-const gtg = () => { const m = maxes(); if (m.pull >= 1 && m.pull <= 2) return `1 clean pull-up (or a 5 s negative) + ${Math.max(5, Math.floor(m.push / 2))} push-ups, 4–6 times through the day`; return m.pull ? `${Math.max(1, Math.floor(m.pull / 2))} pull-ups + ${Math.max(5, Math.floor(m.push / 2))} push-ups, 3–5 times through the day` : `${Math.max(5, Math.floor(m.push / 2))} push-ups + a 10–20 s chin-over-bar hang, 3–5 times through the day`; };
+const gtg = () => { const m = maxes(); if (m.pull >= 1 && m.pull <= 2) return `At home: 1 clean pull-up (or a 5 s negative) every 15–20 min, 6–8 times over the evening · ${Math.max(5, Math.floor(m.push / 2))} push-ups anytime`; return m.pull ? `${Math.max(1, Math.floor(m.pull / 2))} pull-ups + ${Math.max(5, Math.floor(m.push / 2))} push-ups, 4–6 times over the evening` : `${Math.max(5, Math.floor(m.push / 2))} push-ups + a 10–20 s chin-over-bar hang, 4–6 times over the evening`; };
 
 const seg = (label, secs, kind, mph, met) => ({ label, secs, kind, mph, met });
 const warm = () => [seg('Warm-up walk', 300, 'warm', SPD.brisk), seg('Warm-up jog', 300, 'warm', 4.6)];
@@ -1907,7 +1907,7 @@ function renderSnap() {
     ${recap ? `<div class="sn-block"><div class="sn-h">Non-negotiables</div><ul class="sn-checks">${checks}</ul></div>` : ''}
     ${!recap ? `<div class="sn-block"><div class="sn-h">Also today</div><ul class="sn-kv sn-break">
       ${x.d.test || x.d.type === 'trial' || x.d.type === 'raceday' ? EVENT_ORDER.filter(e => x.d.type === 'raceday' || x.d.type === 'trial' ? true : e !== 'ruck' && e !== 'tt').map(e => { const b = bestOf(e); return `<li><span>Test · ${esc(PFA[e].name)}</span><b>${PFA[e].passMax ? '≤ 45:00' : PFA[e].unit === 'reps' ? 'min ' + PFA[e].steps[6] : '≤ 8:00'}${b != null ? ` · best ${fmtVal(e, b)}` : ''}</b></li>`; }).join('') : ''}
-      ${x.d.type !== 'rest' && x.n !== 35 ? `<li><span>Grease the groove</span><b>${esc(gtg().replace(', 3–5 times through the day', ' × 3–5'))}</b></li>` : ''}
+      ${x.d.type !== 'rest' && x.n !== 35 ? `<li><span>Grease the groove</span><b>${esc(gtg())}</b></li>` : ''}
       <li><span>Calories / protein</span><b>${fmtK(x.tg.target)} kcal · ${x.tg.protein} g</b></li>
       <li><span>Sleep · water</span><b>7.5 h · ~3 L</b></li>
     </ul></div>` : ''}
