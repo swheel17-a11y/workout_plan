@@ -406,7 +406,7 @@
   <div class="header-inner">
     <div class="brand-row">
       <div class="brand-title"><span class="pulse-dot" aria-hidden="true"></span>PFA Command</div>
-      <div class="target-pill">PFA · JAN 1</div>
+      <div class="target-pill" id="pill">SUB-8</div>
     </div>
     <div class="kpi-grid">
       <div class="kpi-box"><div class="kpi-label">Day</div><div class="kpi-val" id="kpiDay">1/35</div><div class="kpi-sub" id="kpiWeek">Week 1</div></div>
@@ -711,32 +711,33 @@
       <div class="card">
         <div class="card-header"><div class="card-title">Effort zones (treadmill, 1% incline)</div></div>
         <ul class="pb-list">
-          <li><strong>Walk 3.3–3.8 mph.</strong> Walk breaks and walk days. Brisk = 3.7–3.8, slightly out of breath.</li>
-          <li><strong>Easy run 4.6–4.8 mph</strong> (12:30–13:00/mi). You can talk in full sentences. Most of your running.</li>
-          <li><strong>Steady 5.3 mph</strong> (11:19/mi). Short sentences only.</li>
-          <li><strong>Goal pace 6.2 mph</strong> (9:41/mi). Your Jan 1 mile. Hard but controlled.</li>
-          <li><strong>Pickups 6.6 mph</strong> (9:05/mi). 30 s, quick light feet, never a sprint.</li>
-          <li><strong>Go by feel, not heart rate.</strong> Treadmill handle and wrist readings are often wrong while running. Use the talk test above.</li>
+          <li><strong>Walk 3.3–3.6 mph,</strong> flat. Good shoes, short quick steps.</li>
+          <li><strong>Easy run 5.0–5.3 mph.</strong> Full sentences. Most of your running. Metronome about 5% above your natural step rate.</li>
+          <li><strong>Tempo</strong> (Threshold phase): comfortably hard, short sentences. The app sets the speed from your latest mile test.</li>
+          <li><strong>400s and speed reps:</strong> 80% effort, smooth and fast, never a sprint. Speeds come from your tests.</li>
+          <li><strong>Go by feel, not heart rate.</strong> Easy days stay easy, whatever the treadmill says.</li>
         </ul>
       </div>
       <div class="card">
-        <div class="card-header"><div class="card-title">Mile plan (test day)</div></div>
+        <div class="card-header"><div class="card-title">Mile plan (final test, 8:00)</div></div>
         <ul class="pb-list">
-          <li><strong>Warm-up:</strong> 5 min brisk walk, 5 min easy jog, 2 × 20 s at 6.4 mph, 2 min walk.</li>
-          <li><strong>First ¼ at 6.0 mph (2:30)</strong> — it will feel too easy. That's correct.</li>
-          <li><strong>Middle ½ at 6.2 mph (4:50)</strong> — settle in, relax your shoulders, short quick steps.</li>
-          <li><strong>Last ¼ at 6.6 mph or faster</strong> (2:16) — everything left.</li>
-          <li><strong>That's ≈ 9:36.</strong> On a track: laps of 2:30 · 2:25 · 2:25 · 2:16.</li>
+          <li><strong>Warm-up:</strong> 5 min brisk walk, 5 min easy jog, 2 × 20 s strides, 2 min walk.</li>
+          <li><strong>First ¼ at 7.4 mph (2:02)</strong> — controlled, it should feel too easy.</li>
+          <li><strong>Middle ½ at 7.6 mph (3:57)</strong> — relax your shoulders, quick steps.</li>
+          <li><strong>Last ¼ at 7.8+ mph</strong> (1:55) — everything left.</li>
+          <li><strong>That's ≈ 7:54.</strong> On a track: laps of 2:02 · 1:59 · 1:58 · 1:55.</li>
         </ul>
       </div>
       <div class="card">
-        <div class="card-header"><div class="card-title">Road to sub-8</div></div>
+        <div class="card-header"><div class="card-title">The 18-week plan (from your PT's 4 phases)</div></div>
         <ul class="pb-list">
-          <li><strong>Now → Jan 1:</strong> aggressive 5-week block. Goal <strong>9:45</strong>, stretch 9:15.</li>
-          <li><strong>Jan → Feb:</strong> keep 4 run days, longer goal-pace reps. Mile ~9:00.</li>
-          <li><strong>Mar → Apr:</strong> faster intervals and steady runs. Mile ~8:15–8:30.</li>
-          <li><strong>May → summer:</strong> the sub-8 block. Mile <strong>under 8:00</strong>.</li>
-          <li>Rough estimates — losing weight and staying consistent both speed it up.</li>
+          <li><strong>Week 1 · Reset:</strong> no running. Walk, bike, strength. Running starts when the return-to-run check passes.</li>
+          <li><strong>Weeks 2–7 · Base:</strong> easy running grows about 10% a week; strides, then 400s at 80%. Ruck starts week 5.</li>
+          <li><strong>Weeks 8–13 · Threshold:</strong> tempo runs, 4–5 × 400 m.</li>
+          <li><strong>Weeks 14–16 · Speed:</strong> 400–800 m reps faster than mile pace, hill sprints.</li>
+          <li><strong>Weeks 17–18 · Taper:</strong> less volume, 45 lb ruck run-through, then the final test.</li>
+          <li><strong>Checkpoints:</strong> Jan 1 (pull/push/sit), end of Base, end of Threshold. Speeds adjust from each mile test.</li>
+          <li><strong>Strength 2× a week</strong> with slow lowering — fixes the shaky step-downs.</li>
         </ul>
       </div>
       <div class="card">
@@ -746,6 +747,7 @@
           <li><strong>Yellow:</strong> drop one rep or 20% of the time. Easy stays easy.</li>
           <li><strong>Red:</strong> skip the hard work. 20 min walk or rest; push the session one day.</li>
           <li><strong>Pain that changes your stride</strong> = stop. Sore is fine, sharp is not.</li>
+          <li><strong>Stress-fracture warning signs</strong> = stop running and see your PT or a doctor: one spot on a bone that hurts to press, pain that grows with each step, or aching at night.</li>
           <li><strong>Shin, knee, foot or Achilles pain still there the next morning</strong> (or Achilles stiff first thing) = swap the next run or ruck for bike or elliptical. Daily: 2 × 15 toe raises + 2 × 15 slow heel drops. Two missed days beats six weeks hurt.</li>
           <li><strong>Stop and get checked</strong> for chest pain or pressure, dizziness, fainting, or a racing or irregular heartbeat that doesn't settle with rest.</li>
         </ul>
@@ -793,7 +795,7 @@
       <div class="card">
         <div class="card-header"><div class="card-title">Settings</div></div>
         <div class="form-row-2">
-          <div class="input-group"><label for="raceDate">Race date (Day 35)</label><input class="input-field" id="raceDate" type="date"></div>
+          <div class="input-group"><label for="raceDate">Final test date</label><input class="input-field" id="raceDate" type="date"></div>
           <div class="input-group"><label for="baseBpm">Default cadence</label><input class="input-field" id="baseBpm" type="number" inputmode="numeric" min="140" max="200"></div>
         </div>
         <div class="form-row-2">
@@ -873,9 +875,9 @@
 /* ---------- Plan data ---------- */
 const M400 = 0.2486;
 // Goals: Jan 1 mile target, stretch, and the 8:00 standard
-const GOAL = { s: 585, label: '9:45', mph: 6.2, stretch: 555 };
+const GOAL = { s: 480, label: '8:00', mph: 7.5, stretch: 465 };
 const MISSION = 480; // 8:00
-const SPD = { walk: 3.5, brisk: 3.8, jog: 4.8, steady: 5.3, goal: 6.2, pick: 6.6 };
+const SPD = { walk: 3.5, brisk: 3.8, jog: 5.0, steady: 5.3, goal: 7.5, pick: 7.0 };
 const secsFor = (miles, mph) => Math.round(miles / mph * 3600);
 
 /* PFA standards (grade D = minimum) */
@@ -896,10 +898,11 @@ function gradeOf(ev, v) {
 }
 function bestOf(ev) {
   let best = null;
-  for (let n = 1; n <= 35; n++) { const v = S.days[n]?.[ev]; if (v == null) continue; if (best == null || (PFA[ev].unit === 'reps' ? v > best : v < best)) best = v; }
+  const pv = S.prior?.[ev]; if (pv != null) best = pv;
+  for (let n = 1; n <= TOTAL; n++) { const v = S.days[n]?.[ev]; if (v == null) continue; if (best == null || (PFA[ev].unit === 'reps' ? v > best : v < best)) best = v; }
   return best;
 }
-function latestOf(ev, fallback) { for (let n = 35; n >= 1; n--) { const v = S.days[n]?.[ev]; if (v != null) return v; } return fallback; }
+function latestOf(ev, fallback) { for (let n = TOTAL; n >= 1; n--) { const v = S.days[n]?.[ev]; if (v != null) return v; } return S.prior?.[ev] ?? fallback; }
 
 /* Upper-body prescriptions, scaled from your latest test numbers */
 const maxes = () => ({ pull: latestOf('pull', 3), push: latestOf('push', 20), sit: latestOf('sit', 25), logged: latestOf('pull', null) != null });
@@ -953,117 +956,164 @@ const clk = s => `${Math.floor(Math.round(s) / 60)}:${String(Math.round(s) % 60)
 const paceTxt = mph => `${clk(3600 / mph)}/mi`;
 
 const TYPES = {
-  trial:      { name: 'Test',       color: '#facc15' },
-  vo2:        { name: 'Fast run',   color: '#ef4444' },
-  aerobic:    { name: 'Easy run',   color: '#06b6d4' },
-  engine:     { name: 'Long run',   color: '#10b981' },
-  ruck:       { name: 'Ruck',       color: '#d6a46c' },
-  upper:      { name: 'Upper body', color: '#60a5fa' },
-  crosstrain: { name: 'Walk / bike', color: '#a855f7' },
-  rest:       { name: 'Rest',       color: '#64748b' },
-  raceday:    { name: 'Test day',   color: '#34d399' },
+  trial:      { name: 'Test',        color: '#facc15' },
+  vo2:        { name: 'Speed',       color: '#ef4444' },
+  threshold:  { name: 'Tempo',       color: '#f59e0b' },
+  aerobic:    { name: 'Easy run',    color: '#06b6d4' },
+  engine:     { name: 'Long run',    color: '#10b981' },
+  ruck:       { name: 'Ruck',        color: '#d6a46c' },
+  upper:      { name: 'Strength',    color: '#60a5fa' },
+  crosstrain: { name: 'Bike / walk', color: '#a855f7' },
+  rest:       { name: 'Rest',        color: '#64748b' },
+  raceday:    { name: 'Final test',  color: '#34d399' },
 };
-const WEEKS = [
-  { name: 'Week 1 · Baseline', focus: 'Tests, first ruck' },
-  { name: 'Week 2 · Build', focus: '6.2 mph reps, 25 lb rucks' },
-  { name: 'Week 3 · Checkpoint', focus: 'Retest, 3-mile ruck' },
-  { name: 'Week 4 · Peak', focus: 'Full 45 lb ruck run-through' },
-  { name: 'Week 5 · Taper', focus: 'Fresh for Jan 1' },
-];
 
+/* ---------- 18-week plan (PT's 4 phases, compressed): Reset → Base → Threshold → Speed → Taper ---------- */
+const PHASE_OF = w => w === 1 ? 'Reset' : w <= 7 ? 'Base' : w <= 13 ? 'Threshold' : w <= 16 ? 'Speed' : 'Taper';
+const WEEKS = Array.from({ length: 18 }, (_, i) => {
+  const w = i + 1, ph = PHASE_OF(w);
+  const focus = { Reset: 'Let it settle · walk, bike, strength', Base: 'Easy running, 10% a week', Threshold: 'Add tempo runs', Speed: 'Fast reps + hills', Taper: 'Less volume, stay sharp' }[ph];
+  const deload = [7, 11, 16].includes(w) ? ' · easier week' : '';
+  return { name: `Week ${w} · ${ph}`, focus: focus + deload };
+});
+// Weekly running minutes: ≤10% growth, easier weeks 7/11/16, taper 17–18
+const RUN_MIN = [0, 36, 40, 44, 48, 53, 45, 58, 64, 70, 60, 77, 85, 93, 100, 80, 65, 45];
+// Mile pace the plan expects you to have reached (start ≈11:30 running pace → 8:00 at the final test)
+const START_MILE = 690;
+const expectedTT = n => START_MILE - (START_MILE - GOAL.s) * (n - 1) / (TOTAL - 1);
+const mileMph = n => 3600 / expectedTT(n);
+const EASY = 5.0;
+const r1 = v => Math.round(v * 10) / 10;
+
+const RETURN_CHECK = 'Return-to-run check first: walking pain-free, 15 single-leg calf raises and 10 small hops each leg pain-free. Not yet? Tap Swap session → Bike.';
+const LOWER = {
+  A: w => { const step = w <= 3 ? '4"' : w <= 7 ? '6"' : '8"'; return [
+    `Lower A (slow lowering, 3–4 s down every rep):`,
+    `Step-downs off a ${step} step: 3 × 8 each leg — knee tracks over 2nd toe, hold a rail if shaky`,
+    'Split squats: 3 × 8 each leg, 3 s down',
+    'Single-leg Romanian deadlifts: 3 × 8 each leg (hand on wall OK)',
+    'Slow heel drops off a step: 2 × 12 each leg (knee straight, then bent)',
+    'Toe raises (back to wall): 2 × 15'] },
+  B: () => [
+    'Lower B:',
+    'Single-leg glute bridges: 3 × 10 each side',
+    'Side-lying leg raises (hip): 3 × 15 each side',
+    'Wall sit: 3 × 30–45 s',
+    'Side plank on knees, top foot on a bench (inner thigh): 3 × 15–20 s each side',
+    'Calf-raise holds, halfway up: 3 × 30 s'],
+};
+const strengthDay = (w, which, withUpper, extraTop = []) => ({
+  type: 'upper', short: `Str ${which}${withUpper ? '+U' : ''}`, title: `Strength: Lower ${which}${withUpper ? ` + Upper ${withUpper}` : ''}`, dur: withUpper ? '60 min' : '35 min',
+  specs: ['Slow, controlled lowering', 'No impact'], steps: [],
+  dyn: () => [...extraTop, ...LOWER[which](w), ...(withUpper === 'A' ? ['Upper A:', ...upperA()] : withUpper === 'B' ? ['Upper B:', ...upperB()] : [])],
+  cue: w <= 3 ? 'Your PT saw shaky step-downs. Slow and steady beats more reps.' : 'Control on the way down is what protects knees and ankles when you land.',
+  timer: [], burn: { met: 4.5, min: withUpper ? 55 : 35 } });
+const bikeDay = (min, extra) => ({ type: 'crosstrain', short: `Bike ${min}`, title: `Bike or elliptical ${min} min${extra ? ' + ' + extra.name : ''}`, dur: `${min + (extra ? 30 : 0)} min`,
+  specs: ['Low impact', 'Easy–moderate'], steps: [], dyn: () => [`${min} min bike or elliptical, conversational effort`, ...(extra ? [extra.name + ':', ...extra.fn()] : [])],
+  cue: 'Engine work with no pounding.', timer: [seg('Bike / elliptical', min * 60, 'easy', null, 6.5)] });
+const walkDay = (min, extra, note) => ({ type: 'crosstrain', short: `Walk ${min}`, title: `Flat walk ${min} min${extra ? ' + ' + extra.name : ''}`, dur: `${min + (extra ? 30 : 0)} min`,
+  specs: ['3.3–3.6 mph', '0–1% incline', 'Good shoes'], steps: [], dyn: () => [`${min} min easy walk, flat, short quick steps`, ...(note ? [note] : []), ...(extra ? [extra.name + ':', ...extra.fn()] : [])],
+  cue: 'Pain-free walking is the first step back.', timer: [easy(min, 3.4, 'Easy walk')] });
+const restDay = cue => ({ type: 'rest', short: 'Rest', title: 'Rest day', dur: '—', specs: ['No training', 'Mobility'], steps: ['Optional easy 15–20 min walk', '10 min mobility: calves, hips, inner thighs'], cue, timer: [] });
+
+// run/walk or continuous easy running for `min` minutes of running
+function easySegs(min, w, mph = EASY) {
+  const block = w <= 2 ? 3 : w <= 3 ? 4 : w <= 4 ? 6 : w <= 5 ? 8 : 0;
+  if (!block || block >= min) return [easy(min, mph)];
+  const n = Math.max(1, Math.round(min / block));
+  return rw(n, Math.round(min / n * 60 / 15) * 15, 60, mph, 'Run');
+}
+const runDay = (type, short, title, min, w, extraSegs = [], extraSteps = []) => {
+  const main = easySegs(min, w);
+  return { type, short, title, dur: `${min + 10 + Math.round(extraSegs.reduce((a, s) => a + s.secs, 0) / 60)} min`,
+    specs: [`${EASY}–${r1(EASY + 0.3)} mph · talk test`, 'Metronome ~5% above natural'], steps: [...(w <= 3 ? [RETURN_CHECK] : []), `5 min walk`, `${min} min easy running${main.length > 1 ? ' in run/walk pieces' : ''}`, ...extraSteps, '5 min walk'],
+    cue: 'Easy = full sentences. Quick, short steps.', timer: [walkWarm(), ...main, ...extraSegs, cool()] };
+};
+const strides = (n, mph) => reps(n, { label: 'Stride', secs: 20, mph }, { label: 'Walk', secs: 60, mph: SPD.walk });
+const ruckPlan = { 5: [15, 1.5, 3.6], 6: [15, 2, 3.7], 7: [20, 2, 3.7], 8: [20, 2.5, 3.8], 9: [25, 2.5, 3.8], 10: [25, 3, 3.8], 11: [25, 2.5, 3.8], 12: [30, 3, 3.9], 13: [30, 3, 4.0], 14: [35, 3, 4.0], 15: [40, 3, 4.0], 16: [35, 2.5, 4.0], 17: [45, 3, 4.1], 18: [25, 2, 3.7] };
+const mileTest = (title, cue, full) => ({ type: full ? 'raceday' : 'trial', short: full ? 'TEST' : 'Mile test', title, dur: full ? '—' : '35 min',
+  specs: full ? ['Ruck ≤ 45:00', 'Pull 5 · Push 30 · Sit 36', 'Mile ≤ 8:00'] : ['Run it all', 'Even pace'],
+  steps: full ? ['Follow the group\'s event order. Warm up 10 min.', 'Ruck: 45 lb, go out at 14:30/mi, each mile under 14:45.', 'Pull-ups: dead hang, smooth reps.', 'Push-ups: steady, rest in the up position.', 'Sit-ups: one every 1.6 s.', 'Mile: first ¼ controlled, middle ½ at goal pace, last ¼ everything.', LOG]
+    : ['5 min brisk walk + 5 min easy jog', '2 × 20 s strides, 2 min walk', 'Mile: even effort, speed up for the last ¼', LOG, '8 min walk'],
+  cue, timer: ttTimer(), test: true });
 const ttTimer = () => [...warm(), seg('Walk & reset', 120, 'rest', SPD.walk), seg('MILE — run it all', GOAL.s, 'work', SPD.goal), cool(8)];
-const rest = (cue) => ({ type: 'rest', short: 'Rest', title: 'Rest day', dur: '—', specs: ['No training', 'Mobility'], steps: ['Optional easy 15–20 min walk', '10 min mobility: calves, shins, hips, shoulders', 'Extra sleep if you can'], cue, timer: [] });
-const W = '5 min brisk walk + 5 min easy jog';
 const ruckDay = (lb, miles, mph, extra, cue, more = {}) => ({
   type: 'ruck', short: `Ruck ${lb}`, title: `Ruck ${lb} lb · ${miles} mi${extra ? ' + ' + extra.name : ''}`, dur: `${Math.round(miles / mph * 60) + (extra ? 30 : 0)} min`,
   specs: [`${mph} mph · ${paceTxt(mph)}`, `Finish ≈ ${clk(secsFor(miles, mph))}`, 'Outside or treadmill 0–1%'],
-  steps: [`Ruck ${miles} miles with ${lb} lb at ${mph} mph (${paceTxt(mph)}) — pack high and tight`, 'Fast walk only, no jogging. Shorten your stride if your shins burn.'],
-  dyn: extra ? () => [`Ruck ${miles} miles with ${lb} lb at ${mph} mph (${paceTxt(mph)})`, 'Then, after 10 min rest, ' + extra.name + ':', ...extra.fn()] : null,
+  steps: [`Ruck ${miles} miles with ${lb} lb at ${mph} mph (${paceTxt(mph)}) — pack high and tight`, 'Fast walk only, no jogging. Short steps.'],
+  dyn: extra ? () => [`Ruck ${miles} miles with ${lb} lb at ${mph} mph (${paceTxt(mph)})`, extra.name + ':', ...extra.fn()] : null,
   cue, timer: [rk(miles, mph, lb)], ...more, ruck: { lb, miles, mph, extra, cue, more },
 });
 const UA = { name: 'Upper A', fn: upperA };
-const upperDay = (cue, extra = []) => ({ type: 'upper', short: 'Upper B', title: 'Upper B + core + shins', dur: '40 min', specs: ['Gym', 'Legs off'], steps: [], dyn: () => [...extra, ...upperB()], cue, timer: [], burn: { met: 5, min: 40 } });
+const upperDay = (cue) => ({ type: 'upper', short: 'Upper B', title: 'Upper B + core', dur: '40 min', specs: ['Gym', 'Legs off'], steps: [], dyn: () => upperB(), cue, timer: [], burn: { met: 5, min: 40 } });
 const LOG = 'Log your numbers in "Test results" below';
 
-const PLAN = [
-  // Week 1 (Sat Nov 28 – Fri Dec 4)
-  { type: 'trial', short: 'Mile test', title: 'Baseline mile test', dur: '35 min', specs: ['Walk breaks OK', 'Treadmill 1% or track'],
-    steps: [W, '2 min walk', 'Cover 1 mile as fast as you can', LOG, '8 min walk cool-down'], cue: 'Your starting number. Everything is measured from here.', timer: ttTimer() },
-  { type: 'crosstrain', short: 'Walk 35', title: 'Brisk walk + leg strength', dur: '45 min', specs: ['3.5–3.8 mph', '0–1% incline'],
-    steps: ['35 min brisk walk', 'Leg strength, bodyweight, 2 rounds: 10 split squats · 12 calf raises · 8 single-leg RDLs · 10 step-ups (each leg)'], cue: 'Shins burn? Drop the incline and shorten your stride.', timer: [easy(35, SPD.brisk, 'Brisk walk')] },
-  { type: 'aerobic', short: 'Tests', title: 'Run/walk + baseline strength test', dur: '50 min', specs: ['Run 4.6–4.8 mph', 'Pull · push · sit test'],
-    steps: ['5 min brisk walk', '8 × 2:00 easy run, 1:00 walk', '5 min walk', 'Baseline test, 3–5 min rest between: max pull-ups (dead hang, chin over bar, no swinging) · push-ups in 1 min · sit-ups in 1 min', LOG],
-    cue: 'These three numbers set every upper-body session in the plan.', timer: [walkWarm(), ...rw(8, 120, 60), cool()], test: true },
-  { type: 'crosstrain', short: 'Bike+UA', title: 'Bike or elliptical 25 min + Upper A', dur: '55 min', specs: ['Low impact', 'Shins recover'], steps: [],
-    dyn: () => ['25 min bike or elliptical, moderate — breathing harder, still able to talk', 'Then Upper A:', ...upperA(), 'Shins & Achilles: 2 × 15 toe raises + 2 × 15 slow heel drops off a step'],
-    cue: 'Rucking starts once you can walk 30 min at 3.5 mph without your shins burning.', timer: [seg('Bike / elliptical', 1500, 'easy', null, 6.5)] },
-  { type: 'aerobic', short: 'RW 6×3', title: 'Run/walk: 6 × (3 min run / 1 min walk)', dur: '34 min', specs: ['Run 4.8 mph'],
-    steps: ['5 min brisk walk', '6 × 3:00 easy run, 1:00 walk', '5 min walk'], cue: 'Easy means full sentences.', timer: [walkWarm(), ...rw(6, 180, 60), cool()] },
-  upperDay('Legs rest today. Pull-ups are the event most likely to come back fast for you.'),
-  rest('Rest is training.'),
-
-  // Week 2 (Sat Dec 5 – Fri Dec 11)
-  { type: 'engine', short: 'Long 3×8', title: 'Long run/walk: 3 × (8 min / 1½ min)', dur: '38 min', specs: ['Run 4.7 mph'],
-    steps: ['5 min brisk walk', '3 × 8:00 easy run, 1:30 walk', '5 min walk'], cue: 'Time on your feet. Slow is fine.', timer: [walkWarm(), ...rw(3, 480, 90, 4.7), cool()] },
-  ruckDay(20, 2.5, 3.6, null, 'First ruck: easy pace, get used to the pack. Shins burning? Slow down; sharp pain = stop.', { hard: true }),
-  { type: 'vo2', short: '8×1′ GP', title: 'Fast run: 8 × 1 min @ 6.2 mph + sit-ups', dur: '45 min', specs: ['6.2 mph = 9:41/mi', '1:30 walk'],
-    steps: [], dyn: () => [W, '8 × 1:00 at 6.2 mph, 1:30 walk', '5 min walk', situps()()], cue: 'Mile pace for Jan 1. Short doses now.', timer: [...warm(), ...gp(8, 60, 90), cool()] },
-  ruckDay(25, 2, 3.8, UA, 'Brisk ruck, then upper body.'),
-  { type: 'aerobic', short: 'RW 5×5', title: 'Run/walk: 5 × (5 min run / 1 min walk)', dur: '39 min', specs: ['Run 4.8 mph'],
-    steps: ['5 min brisk walk', '5 × 5:00 easy run, 1:00 walk', '5 min walk'], cue: 'Longer runs, shorter walks.', timer: [walkWarm(), ...rw(5, 300, 60), cool()] },
-  upperDay('Legs off.'),
-  rest('Recover for the checkpoint.'),
-
-  // Week 3 (Sat Dec 12 – Fri Dec 18)
-  { type: 'trial', short: 'Mile test', title: 'Checkpoint mile test', dur: '35 min', specs: ['Run it all', 'Compare to Day 1'],
-    steps: [W, '2 min walk', 'Mile: start 5.6–5.8 mph, hold it, speed up for the last ¼', LOG, '8 min walk cool-down'],
-    cue: 'Even pace beats a fast start. Goal-pace speed resets from this result.', timer: ttTimer() },
-  ruckDay(30, 3, 3.8, null, 'First full 3 miles. Pace check: each mile ≈ 15:47.', { hard: true }),
-  { type: 'vo2', short: '6×2′ GP', title: 'Fast run: 6 × 2 min @ 6.2 mph + sit-ups', dur: '48 min', specs: ['6.2 mph', '1:30 walk'],
-    steps: [], dyn: () => [W, '6 × 2:00 at 6.2 mph, 1:30 walk', '5 min walk', situps()()], cue: 'Twelve minutes at goal pace.', timer: [...warm(), ...gp(6, 120, 90), cool()] },
-  ruckDay(35, 2, 3.9, UA, 'Heavier and faster. Lean slightly forward from the ankles.'),
-  { type: 'aerobic', short: '20′ run', title: 'Easy 20 min nonstop run', dur: '30 min', specs: ['4.6–4.8 mph'],
-    steps: ['5 min brisk walk', '20 min easy run — slow down rather than stop', '5 min walk'], cue: 'Your first 20 nonstop.', timer: [walkWarm(), easy(20, 4.7), cool()] },
-  { type: 'trial', short: 'Tests', title: 'Strength retest: pull-ups, push-ups, sit-ups', dur: '35 min', specs: ['Pull · push · sit', 'Legs off'],
-    steps: ['10 min warm-up: easy bike, arm circles, 1 easy pull-up, 10 easy push-ups', 'Max pull-ups (dead hang, chin over bar, no swinging)', '5 min rest', 'Push-ups: 1 minute', '5 min rest', 'Sit-ups: 1 minute', LOG, 'Then shins & Achilles: 2 × 15 toe raises + 2 × 15 heel drops'],
-    cue: 'Every upper-body session rescales from these numbers.', timer: [], test: true, burn: { met: 4, min: 35 } },
-  rest('Peak week next.'),
-
-  // Week 4 (Sat Dec 19 – Fri Dec 25)
-  { type: 'engine', short: '25′ run', title: 'Long: 25 min nonstop easy run', dur: '35 min', specs: ['4.6–4.8 mph'],
-    steps: ['5 min brisk walk', '25 min easy run — slow down rather than stop', '5 min walk'], cue: 'Longest run yet. Easy pace.', timer: [walkWarm(), easy(25, 4.7), cool()] },
-  ruckDay(45, 3, 4.1, null, 'FULL RUN-THROUGH: 45 lb, 3 miles. Aim for each mile in ≤ 14:45 (43:54 total). Log your time in Test results.', { hard: true, short: 'RUCK 45', test: true }),
-  { type: 'vo2', short: '5×3′ GP', title: 'Fast run: 5 × 3 min @ 6.2 mph + sit-ups', dur: '50 min', specs: ['6.2 mph', '2 min walk'],
-    steps: [], dyn: () => [W, '5 × 3:00 at 6.2 mph, 2:00 walk', '5 min walk', situps(3)()], cue: 'Easy legs after yesterday? Drop one rep.', timer: [...warm(), ...gp(5, 180, 120), cool()] },
-  ruckDay(40, 2, 4.1, UA, 'Test pace with nearly full weight.'),
-  { type: 'aerobic', short: '20′+P', title: 'Easy 20 min + 4 pickups', dur: '35 min', specs: ['4.7 mph', '4 × 30 s @ 6.6'],
-    steps: ['5 min walk', '20 min easy run', '4 × 30 s at 6.6 mph, 1:30 walk', '5 min walk'], cue: 'Quick feet on the pickups.', timer: [walkWarm(), easy(20, 4.7), seg('Walk', 90, 'rest', SPD.walk), ...pickups(4), cool()] },
-  { type: 'trial', short: 'Tests', title: 'Practice test: pull-ups, push-ups, sit-ups', dur: '35 min', specs: ['Pull · push · sit', 'Legs off'],
-    steps: ['10 min warm-up: easy bike, arm circles, 1 easy pull-up, 10 easy push-ups', 'Max pull-ups (dead hang, chin over bar, no swinging)', '5 min rest', 'Push-ups: 1 minute', '5 min rest', 'Sit-ups: 1 minute', LOG, 'Then shins & Achilles: 2 × 15 toe raises + 2 × 15 heel drops'],
-    cue: 'Christmas Eve dress rehearsal: same form and rest as the real test.', timer: [], test: true, burn: { met: 4, min: 35 } },
-  rest('Christmas — full rest.'),
-
-  // Week 5 (Sat Dec 26 – Fri Jan 1)
-  { type: 'vo2', short: '3×½ GP', title: 'Fast run: 3 × ½ mile @ 6.2 mph', dur: '40 min', specs: ['6.2 mph (4:50)', '3 min walk'],
-    steps: [W, '3 × ½ mile at 6.2 mph, 3:00 walk', '5 min walk'], cue: 'Last hard run.', timer: [...warm(), ...gp(3, halfMile, 180, '½ mile'), cool()] },
-  ruckDay(25, 2, 3.7, null, 'Light. Just keep the legs used to the pack.'),
-  { type: 'aerobic', short: '20′+P', title: 'Easy 20 min + 3 pickups + light sit-ups', dur: '38 min', specs: ['4.7 mph'],
-    steps: [], dyn: () => ['5 min walk', '20 min easy run', '3 × 30 s at 6.6 mph, 1:30 walk', '5 min walk', situps(2)()], cue: 'Easy and relaxed.', timer: [walkWarm(), easy(20, 4.7), seg('Walk', 90, 'rest', SPD.walk), ...pickups(3), cool()] },
-  ruckDay(45, 1.5, 3.8, { name: 'light upper', fn: upperLight }, 'Short with full weight, easy pace. Check the pack fits right.'),
-  { type: 'vo2', short: 'Prep run', title: 'Test rehearsal: ½ mile + pickups', dur: '30 min', specs: ['6.2 mph', 'Short & sharp'],
-    steps: [W, '½ mile at 6.2 mph', '3 min walk', '3 × 30 s at 6.6 mph, 1:30 walk', '5 min walk'], cue: 'Feel fast, do little.', timer: [...warm(), seg('½ mile', halfMile, 'work', SPD.goal), seg('Walk', 180, 'rest', SPD.walk), ...pickups(3), cool()] },
-  { type: 'rest', short: 'Prep', title: 'Rest + gear check', dur: '15 min', specs: ['No hard work', 'Early night'],
-    steps: ['Optional 10 min walk + 1 easy set each of pull-ups, push-ups, sit-ups', 'Weigh the pack: 45 lb plus water. Same shoes, same socks as your long rucks.', 'Charge your watch/phone for proof screenshots', 'Early night — skip the late New Year\'s Eve'],
-    cue: 'Nothing new tomorrow.', timer: [] },
-  { type: 'raceday', short: 'TEST', title: 'TEST DAY: full PFA', dur: '—', specs: ['Ruck ≤ 45:00', 'Pull 5 · Push 30 · Sit 36', 'Mile goal 9:45'],
-    steps: ['Follow the group\'s event order. Warm up 10 min before the first event.',
-      'Ruck: 45 lb the whole way. Go out at 14:30/mi and check each mile is under 14:45.',
-      'Pull-ups: dead hang start, smooth reps, breathe at the bottom.',
-      'Push-ups: steady, about one every 1.5–2 s. Rest in the up position, never on the floor.',
-      'Sit-ups: 36 in 60 s is one every 1.6 s. Steady rhythm, exhale on the way up.',
-      'Mile: first ¼ at 6.0 · middle ½ at 6.2 · last ¼ at 6.6+ (≈ 9:36). Walk 5 min between events if you can.', LOG],
-    cue: 'You\'ve done every piece of this already. One event at a time.', timer: ttTimer(), test: true },
-];
+const runMin = segs => segs.reduce((a, sg) => a + (sg.mph >= 4.5 && !/^Ruck/.test(sg.label) ? sg.secs : 0), 0) / 60;
+function qualityDay(w, n) {
+  const ph = PHASE_OF(w), R = RUN_MIN[w - 1], mph = mileMph(n);
+  if (ph === 'Base') {
+    if (w <= 3) { const q = Math.round(R * 0.25), m = r1(Math.max(6.0, mph + 0.3));
+      return runDay('vo2', `E+strides`, `Easy ${q} min + 4 strides`, q, w, strides(4, m), [`4 × 20 s strides at ${m} mph, 60 s walk`]); }
+    const k = w === 6 ? 4 : 3, m = r1(Math.max(6.0, mph)), rep = secsFor(M400, m);
+    return runDay('vo2', `${k}×400`, `${k} × 400 m at 80% effort`, 8, w, reps(k, { label: '400 m', secs: rep, mph: m }, { label: 'Walk', secs: 120, mph: SPD.walk }), [`${k} × 400 m at ${m} mph (80% effort), 2 min walk`]);
+  }
+  if (ph === 'Threshold') {
+    const t = r1(Math.max(5.4, mph * 0.9)), parts = { 8: [2, 6], 9: [2, 8], 10: [1, 15], 11: [2, 6], 12: [1, 18], 13: [1, 20] }[w];
+    return { type: 'threshold', short: parts[0] > 1 ? `${parts[0]}×${parts[1]}′ T` : `${parts[1]}′ tempo`, title: `Tempo: ${parts[0] > 1 ? `${parts[0]} × ${parts[1]} min` : `${parts[1]} min`} at ${t} mph`, dur: `${parts[0] * parts[1] + 20} min`,
+      specs: [`${t} mph · ${paceTxt(t)}`, 'Comfortably hard'], steps: ['10 min warm-up: 5 min walk + 5 min easy jog', `${parts[0] > 1 ? `${parts[0]} × ${parts[1]} min, 2 min walk between` : `${parts[1]} min continuous`} at ${t} mph — short sentences only`, '5 min walk'],
+      cue: 'Tempo builds the engine that holds pace on lap 3.', timer: [...warm(), ...reps(parts[0], { label: 'Tempo', secs: parts[1] * 60, mph: t }, { label: 'Walk', secs: 120, mph: SPD.walk }), cool()] };
+  }
+  if (ph === 'Speed') {
+    const g = r1(Math.max(6.5, mph + 0.2)), [k, dist, lbl] = { 14: [6, M400, '400 m'], 15: [4, 0.3728, '600 m'], 16: [3, 0.4971, '800 m'] }[w];
+    return { type: 'vo2', short: `${k}×${lbl.replace(' m', '')}`, title: `Speed: ${k} × ${lbl} at ${g} mph`, dur: '45 min', specs: [`${g} mph · ${paceTxt(g)}`, '2–3 min walk'],
+      steps: ['10 min warm-up: 5 min walk + 5 min easy jog', `${k} × ${lbl} at ${g} mph, 2–3 min walk`, '5 min walk'], cue: 'Faster than mile pace so test pace feels roomy.',
+      timer: [...warm(), ...reps(k, { label: lbl, secs: secsFor(dist, g), mph: g }, { label: 'Walk', secs: 150, mph: SPD.walk }), cool()] };
+  }
+  const g = r1(Math.max(7.0, GOAL.mph + 0.1)), k = w === 17 ? 4 : 3;
+  return { type: 'vo2', short: `${k}×400`, title: `Sharpen: ${k} × 400 m at goal pace`, dur: '35 min', specs: [`${g} mph`, 'Short & sharp'], steps: ['10 min warm-up: 5 min walk + 5 min easy jog', `${k} × 400 m at ${g} mph, 3 min walk`, '5 min walk'],
+    cue: 'Feel fast, do little.', timer: [...warm(), ...reps(k, { label: '400 m', secs: secsFor(M400, g), mph: g }, { label: 'Walk', secs: 180, mph: SPD.walk }), cool()] };
+}
+function fridayExtra(w, n) {
+  const ph = PHASE_OF(w), mph = mileMph(n);
+  if (ph === 'Threshold' && w !== 11) { const m = r1(Math.max(6.0, mph)), k = w >= 12 ? 5 : 4;
+    return { short: `+400s`, name: `${k} × 400 m`, segs: reps(k, { label: '400 m', secs: secsFor(M400, m), mph: m }, { label: 'Walk', secs: 120, mph: SPD.walk }), steps: [`${k} × 400 m at ${m} mph, 2 min walk`], type: 'aerobic' }; }
+  if (ph === 'Speed' && w !== 16) { const k = w === 14 ? 6 : 8, m = r1(EASY + 1.2);
+    return { short: `+hills`, name: `${k} hill sprints`, segs: reps(k, { label: 'Hill (6%)', secs: 40, mph: m }, { label: 'Walk', secs: 90, mph: SPD.walk }), steps: [`${k} × 40 s at 6% incline, ${m} mph — strong, not all-out; walk at 1% between`], type: 'vo2' }; }
+  return { short: '', name: '', segs: [], steps: [], type: 'aerobic' };
+}
+// Weekly budget: the fixed quality work is counted first, easy + long runs fill the rest, so each week hits RUN_MIN (≤10% growth)
+const _wb = {};
+function weekBudget(w) {
+  if (_wb[w]) return _wb[w];
+  const n0 = (w - 1) * 7, wed = qualityDay(w, n0 + 3), fx = fridayExtra(w, n0 + 5), four = w >= 5;
+  const pool = Math.max(18, RUN_MIN[w - 1] - runMin(wed.timer) - runMin(fx.segs));
+  const long = Math.max(10, Math.round(pool * (four ? 0.45 : 0.6))), easyMin = Math.max(8, Math.round((pool - long) / (four ? 2 : 1)));
+  return (_wb[w] = { wed, fx, long, easyMin, four });
+}
+function buildDay(n) {
+  const w = Math.ceil(n / 7), dow = (n - 1) % 7; // 0 = Mon … 6 = Sun (plan starts Monday)
+  if (n === 12) return { type: 'trial', short: 'Tests', title: 'Jan 1 checkpoint: pull-ups, push-ups, sit-ups', dur: '40 min', specs: ['Upper body + core', 'No mile unless cleared'],
+    steps: ['10 min warm-up: bike + arm circles', 'Max pull-ups (dead hang, no swinging)', '5 min rest', 'Push-ups: 1 minute', '5 min rest', 'Sit-ups: 1 minute', 'Mile: only if your return-to-run check is fully pain-free — then an easy, steady mile (not all-out)', LOG],
+    cue: 'Pull-ups and push-ups already pass. This is a checkpoint, not the final test.', timer: [], test: true, burn: { met: 4, min: 35 } };
+  if (n === 48) return mileTest('Checkpoint mile: end of Base', 'Speeds for the Threshold phase reset from this result.');
+  if (n === 90) return mileTest('Checkpoint mile: end of Threshold', 'Speeds for the Speed phase reset from this result.');
+  if (n === TOTAL) return mileTest('FINAL TEST: full PFA', 'Every piece of this you\'ve already done. One event at a time.', true);
+  if (w === 1) return [bikeDay(30, null), walkDay(30, UA), strengthDay(1, 'A', null), walkDay(35, { name: 'Upper B', fn: upperB }), strengthDay(1, 'B', null), walkDay(40, null, RETURN_CHECK), restDay('Rest. Running starts next week if the return-to-run check passes.')][dow];
+  const B = weekBudget(w);
+  switch (dow) {
+    case 0: { const d = runDay('aerobic', `Easy ${B.easyMin}`, `Easy run ${B.easyMin} min + Lower A`, B.easyMin, w);
+      return { ...d, steps: [...d.steps, 'Then Lower A:', ...LOWER.A(w).slice(1)], dur: `${B.easyMin + 40} min`, burn: undefined }; }
+    case 1: return bikeDay(w >= 5 ? 20 : 25, UA);
+    case 2: return B.wed;
+    case 3: return strengthDay(w, 'B', 'B');
+    case 4: return B.four ? runDay(B.fx.type, B.fx.short ? `E${B.easyMin}${B.fx.short}` : `Easy ${B.easyMin}`, `Easy run ${B.easyMin} min${B.fx.name ? ' + ' + B.fx.name : ''}`, B.easyMin, w, B.fx.segs, B.fx.steps) : bikeDay(30, null);
+    case 5: return runDay('engine', `Long ${B.long}`, `Long run ${B.long} min`, B.long, w);
+    case 6: { const r = ruckPlan[w]; return r ? ruckDay(r[0], r[1], r[2], null, w === 17 ? 'Full run-through: 45 lb, 3 miles, aim ≤ 43:54.' : 'Build the load slowly — 10% at a time, like the running.', { hard: w >= 9, test: w === 17 }) : restDay('Rest. Recovery is when you adapt.'); }
+  }
+}
+const TOTAL = 18 * 7 - 1; // final test Saturday of week 18
+const PLAN = Array.from({ length: TOTAL }, (_, i) => buildDay(i + 1));
+window.__plan = { TOTAL, planDay: n => planDay(n) }; // for testing
 
 const CHECKS = [
   { id: 'workout', main: 'Complete today\'s session', sub: d => d.type === 'rest' ? 'Walk + mobility counts today' : d.title },
@@ -1118,7 +1168,7 @@ function renderAdjust() {
   $('adjSwap').innerHTML = `<option value="">${m.swap ? 'Undo swap (back to plan)' : 'Swap session…'}</option>` + Object.entries(SWAPS).map(([k, v]) => `<option value="${k}"${m.swap === k ? ' selected' : ''}>${v.label}</option>`).join('');
   $('adjEasy').setAttribute('aria-pressed', !!m.easy); $('adjEasy').disabled = !!m.swap;
   const opts = [];
-  for (let k = Math.max(1, n - 6); k <= Math.min(35, n + 6); k++) if (k !== n) opts.push(`<option value="${k}">Day ${k} · ${fmtDate(dateOf(k))} · ${esc(PLAN[srcOf(k) - 1].short)}</option>`);
+  for (let k = Math.max(1, n - 6); k <= Math.min(TOTAL, n + 6); k++) if (k !== n) opts.push(`<option value="${k}">Day ${k} · ${fmtDate(dateOf(k))} · ${esc(PLAN[srcOf(k) - 1].short)}</option>`);
   $('adjMove').innerHTML = `<option value="">Swap with another day…</option>` + opts.join('');
   const bits = [];
   if (m.swap) bits.push(`Swapped from “${src.title}”`);
@@ -1162,12 +1212,12 @@ function fmtISO(d) { return `${d.getFullYear()}-${String(d.getMonth() + 1).padSt
 function parseISO(s) { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); }
 const DEFAULT_PROFILE = { set: false, units: 'imperial', sex: 'm', age: 35, heightCm: 177.8, weightKg: 81.6, activity: 1.375, deficit: 400 };
 // New plans aim at New Year's Day when it's 4–8 weeks out, otherwise start today
+// The 18-week plan starts on a Monday: today if it's Monday, otherwise next Monday
 function defaultStart() {
-  const t = parseISO(todayISO()), j = new Date(t.getFullYear() + 1, 0, 1), days = Math.round((j - t) / 86400000);
-  if (days >= 28 && days <= 60) { j.setDate(j.getDate() - 34); return fmtISO(j); }
-  return todayISO();
+  const t = parseISO(todayISO()), add = (8 - t.getDay()) % 7;
+  t.setDate(t.getDate() + add); return fmtISO(t);
 }
-function defaults() { return { version: 2, start: defaultStart(), bpm: 160, voice: true, days: {}, food: {}, barcodes: {}, mods: {}, steps: {}, ruckAdj: 0, paceManual: 0, profile: { ...DEFAULT_PROFILE } }; }
+function defaults() { return { version: 3, start: defaultStart(), bpm: 160, voice: true, days: {}, food: {}, barcodes: {}, mods: {}, steps: {}, ruckAdj: 0, paceManual: 0, profile: { ...DEFAULT_PROFILE } }; }
 let S = defaults();
 function load() {
   try { const raw = localStorage.getItem(KEY); if (raw) S = Object.assign(defaults(), JSON.parse(raw)); } catch (e) {}
@@ -1181,6 +1231,13 @@ function load() {
   if (S.version < 2) { // v1 stored weight as typed (assume lb); v2 stores kg
     Object.values(S.days).forEach(d => { if (d.weight) d.weight = +(d.weight / 2.20462).toFixed(2); });
     S.version = 2;
+  }
+  if (S.version < 3) { // v3: 18-week plan. Keep old test bests as a baseline, archive the 5-week plan's logs
+    const prior = {};
+    ['tt', 'ruck', 'pull', 'push', 'sit'].forEach(k => { for (let n = 40; n >= 1; n--) { const v = S.days?.[n]?.[k]; if (v != null) { prior[k] = v; break; } } });
+    for (let n = 40; n >= 1; n--) { const w = S.days?.[n]?.weight; if (w) { S.profile.weightKg = w; break; } }
+    S.prior = prior; S.archive = { start: S.start, days: S.days, mods: S.mods };
+    S.days = {}; S.mods = {}; S.start = defaultStart(); S.version = 3;
   }
 }
 let saveT;
@@ -1209,9 +1266,9 @@ const dateOf = n => { const d = parseISO(S.start); d.setDate(d.getDate() + n - 1
 const fmtDate = d => d.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
 function currentDay() {
   const diff = Math.round((parseISO(todayISO()) - parseISO(S.start)) / DAY_MS) + 1;
-  return Math.min(35, Math.max(1, diff));
+  return Math.min(TOTAL, Math.max(1, diff));
 }
-function isPlanActive() { const diff = Math.round((parseISO(todayISO()) - parseISO(S.start)) / DAY_MS) + 1; return diff >= 1 && diff <= 35; }
+function isPlanActive() { const diff = Math.round((parseISO(todayISO()) - parseISO(S.start)) / DAY_MS) + 1; return diff >= 1 && diff <= TOTAL; }
 let toastT;
 function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2200); }
 
@@ -1220,18 +1277,19 @@ let sel = 1;
 /* ---------- Header KPIs ---------- */
 function trials() {
   const out = [];
-  for (let n = 1; n <= 35; n++) { const t = S.days[n]?.tt; if (t) out.push({ n, t }); }
+  for (let n = 1; n <= TOTAL; n++) { const t = S.days[n]?.tt; if (t) out.push({ n, t }); }
   return out;
 }
 function renderKPIs() {
   const cur = currentDay();
-  $('kpiDay').textContent = `${cur}/35`;
+  $('kpiDay').textContent = `${cur}/${TOTAL}`;
   $('kpiWeek').textContent = isPlanActive() ? WEEKS[Math.floor((cur - 1) / 7)].name.split(' · ')[0] : (parseISO(todayISO()) < parseISO(S.start) ? `starts ${dateOf(1).toLocaleDateString(undefined, { month: 'short', day: 'numeric' })}` : 'plan finished');
-  const race = dateOf(35);
+  const race = dateOf(TOTAL);
+  $('pill').textContent = `SUB-8 · ${race.toLocaleDateString(undefined, { month: 'short', day: 'numeric' }).toUpperCase()}`;
   const daysLeft = Math.round((race - parseISO(todayISO())) / DAY_MS);
   $('kpiRace').textContent = daysLeft > 0 ? `${daysLeft}d` : daysLeft === 0 ? 'TODAY' : 'done';
   $('kpiRaceDate').textContent = race.toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
-  let done = 0; for (let n = 1; n <= 35; n++) if (S.days[n]?.checks?.workout) done++;
+  let done = 0; for (let n = 1; n <= TOTAL; n++) if (S.days[n]?.checks?.workout) done++;
   $('kpiDone').textContent = done;
   // streak = consecutive completed days ending today (or yesterday, if today isn't done yet)
   let streak = 0, n = cur;
@@ -1243,9 +1301,9 @@ function renderKPIs() {
   $('kpiBest').textContent = logged.length ? `${passing.length}/5` : '—';
   $('kpiBest').className = 'kpi-val ' + (logged.length ? (passing.length === 5 ? 'text-emerald' : 'text-amber') : '');
   $('kpiGap').textContent = bestMile ? `mile ${mmss(bestMile)}` : 'no test yet';
-  const pct = Math.round(done / 35 * 100);
+  const pct = Math.round(done / TOTAL * 100);
   $('progFill').style.width = pct + '%';
-  $('progLabel').textContent = `${done}/35 · ${pct}%`;
+  $('progLabel').textContent = `${done}/${TOTAL} · ${pct}%`;
   $('progTrack').setAttribute('aria-valuenow', done);
   $('raceDateTxt').textContent = fmtDate(race);
   $('startDateTxt').textContent = fmtDate(dateOf(1));
@@ -1259,7 +1317,7 @@ function buildDaySelect() {
 function renderToday() {
   const d = planDay(sel), dd = dayData(sel);
   $('daySelect').value = sel;
-  $('prevDay').disabled = sel <= 1; $('nextDay').disabled = sel >= 35;
+  $('prevDay').disabled = sel <= 1; $('nextDay').disabled = sel >= TOTAL;
   const wk = Math.floor((sel - 1) / 7);
   const isToday = isPlanActive() && sel === currentDay();
   $('badgeRow').innerHTML = `<span class="badge badge-week">Wk ${wk + 1}</span><span class="badge badge-${d.type}">${TYPES[d.type].name}</span>${isToday ? '<span class="badge badge-today">Today</span>' : ''}`;
@@ -1273,9 +1331,9 @@ function renderToday() {
   tn.className = 'alert-banner' + (isTest ? ' show-yellow' : ''); tn.textContent = isTest ? '📋 Test today — log your results in "Test results" (below on phones). Don\'t add extra workouts on test days.' : '';
   const adj = paceAdj(sel), pn = $('paceNote');
   pn.className = 'alert-banner'; pn.textContent = '';
-  if (adj.off !== 0 && d.type === 'vo2') {
+  if (adj.off !== 0 && ['vo2', 'threshold'].includes(d.type)) {
     pn.classList.add('show-info');
-    pn.textContent = `Goal-pace speed ${adj.off > 0 ? 'raised +' : 'lowered '}${adj.off.toFixed(1)} mph ${adj.from ? `from your Day ${adj.from} mile (${mmss(adj.t)})` : '(your setting)'}${adj.from && S.paceManual ? ` + your ${S.paceManual > 0 ? '+' : ''}${S.paceManual} setting` : ''}. The timer already uses ${(SPD.goal + adj.off).toFixed(1)} mph — run that, not the speed written above.`;
+    pn.textContent = `Fast-run speeds ${adj.off > 0 ? 'raised +' : 'lowered '}${adj.off.toFixed(1)} mph ${adj.from ? `from your Day ${adj.from} mile (${mmss(adj.t)})` : '(your setting)'}. The timer already uses the adjusted speeds — run those, not the ones written above.`;
   } else if (dd.tt && (d.type === 'trial' || d.type === 'raceday')) {
     const v = verdict(dd.tt, sel); pn.classList.add(v.cls); pn.textContent = v.text;
   }
@@ -1290,7 +1348,7 @@ function renderToday() {
     b.innerHTML = `<span class="check-box">${on ? '✓' : ''}</span><span><span class="check-text-main">${esc(item.main)}</span><span class="check-text-sub">${esc(item.sub(d))}</span></span>`;
     b.onclick = () => {
       dd.checks[item.id] = !dd.checks[item.id]; save(); renderToday(); renderKPIs();
-      if (item.id === 'workout' && dd.checks.workout) { toast(sel === 35 ? '🏁 Race done!' : `Day ${sel} complete ✓`); navigator.vibrate?.(30); }
+      if (item.id === 'workout' && dd.checks.workout) { toast(sel === TOTAL ? '🏁 Test done!' : `Day ${sel} complete ✓`); navigator.vibrate?.(30); }
     };
     cl.appendChild(b);
   });
@@ -1311,7 +1369,7 @@ function renderToday() {
   renderAdjust();
 }
 function rhrBaseline() {
-  const vals = []; for (let n = 1; n <= 35 && vals.length < 5; n++) { const v = S.days[n]?.rhr; if (v) vals.push(v); }
+  const vals = []; for (let n = 1; n <= TOTAL && vals.length < 5; n++) { const v = S.days[n]?.rhr; if (v) vals.push(v); }
   return vals.length >= 3 ? vals.reduce((a, b) => a + b, 0) / vals.length : null;
 }
 function renderReadyAlert() {
@@ -1347,7 +1405,7 @@ function renderPresets() {
   const opts = [];
   if (today.length) opts.push(['today', `Day ${sel} workout`]);
   Object.entries(GENERIC).forEach(([k, v]) => opts.push([k, v.name]));
-  if (!opts.some(o => o[0] === T.key) || (T.key === 'today' && !today.length)) T.key = opts[0][0];
+  if (!opts.some(o => o[0] === T.key) || (T.key === 'today' && !today.length)) T.key = today.length ? 'today' : null;
   opts.forEach(([k, name], i) => {
     if (k !== 'today' && (i === 0 || opts[i - 1][0] === 'today')) {
       const l = document.createElement('div'); l.className = 'preset-lbl';
@@ -1362,9 +1420,6 @@ function renderPresets() {
   });
   if (!T.running && T.loadedFor !== `${sel}:${T.key}:${paceAdj(sel).off}:${modKey(sel)}`) loadTimer();
 }
-// If your latest mile trial is slower than ~8:27, hard work speeds drop to match (max 1 mph) until the next trial.
-// Goal-pace speeds move with your latest mile test vs where the plan expects you (14:00 on Day 1 → 9:45 on Day 35)
-const expectedTT = n => 840 - (840 - GOAL.s) * (n - 1) / 34;
 function paceAdj(n) {
   let t = null, from = null;
   for (let i = n - 1; i >= 1; i--) { if (S.days[i]?.tt) { t = S.days[i].tt; from = i; break; } }
@@ -1373,11 +1428,11 @@ function paceAdj(n) {
   const off = +Math.max(-0.8, Math.min(1.0, Math.round((3600 / t - 3600 / expectedTT(from)) * 10) / 10 + man)).toFixed(1);
   return { off, from, t };
 }
-const adjSegs = (segs, off) => off ? segs.map(s => s.kind === 'work' && s.mph >= 5.8 && !/MILE/.test(s.label) ? { ...s, mph: +(s.mph + off).toFixed(1) } : s) : segs;
+const adjSegs = (segs, off) => off ? segs.map(s => s.kind === 'work' && s.mph >= 5.3 && !/MILE|Hill/.test(s.label) ? { ...s, mph: +(s.mph + off).toFixed(1) } : s) : segs;
 function loadTimer() {
   stopTimer();
   const adj = paceAdj(sel);
-  T.segs = adjSegs(T.key === 'today' ? planDay(sel).timer : GENERIC[T.key].segs(), adj.off);
+  T.segs = adjSegs(T.key === 'today' ? planDay(sel).timer : T.key ? GENERIC[T.key].segs() : [], adj.off);
   T.adj = adj.off;
   T.idx = 0; T.left = T.segs[0]?.secs || 0; T.done = false; T.loadedFor = `${sel}:${T.key}:${T.adj}:${modKey(sel)}`;
   renderSegList(); drawTimer();
@@ -1494,11 +1549,12 @@ function renderPlan() {
   $('legendRow').innerHTML = Object.entries(TYPES).map(([k, v]) => `<span class="badge badge-${k}">${v.name}</span>`).join('');
   const cur = isPlanActive() ? currentDay() : -1;
   let html = '';
-  for (let w = 0; w < 5; w++) {
+  for (let w = 0; w < WEEKS.length; w++) {
     let done = 0;
     let cells = '';
     for (let i = 0; i < 7; i++) {
-      const n = w * 7 + i + 1, d = planDay(n), dd = S.days[n];
+      const n = w * 7 + i + 1; if (n > TOTAL) continue;
+      const d = planDay(n), dd = S.days[n];
       const isDone = !!dd?.checks?.workout; if (isDone) done++;
       const dt = dateOf(n);
       cells += `<button class="cal-cell${isDone ? ' is-done' : ''}${n === sel ? ' is-selected' : ''}${n === cur ? ' is-today' : ''}" data-day="${n}" style="--tc:${TYPES[d.type].color}" aria-label="Day ${n}, ${esc(d.title)}${isDone ? ', done' : ''}">
@@ -1514,17 +1570,12 @@ function renderPlan() {
 
 /* ---------- Stats tab ---------- */
 function verdict(t, n) {
-  const g = GOAL.s, gap = t - g, first = trials()[0];
-  const gain = first && first.n < n ? ` That's ${mmss(first.t - t)} faster than Day ${first.n}.` : '';
-  if (t < MISSION) return { cls: 'show-info', text: `${mmss(t)} — SUB-8. Mission complete.` };
-  if (n >= 29) return t <= g ? { cls: 'show-info', text: `${mmss(t)} — Jan 1 goal done.${gain} Next: the sub-8 roadmap in the Playbook.` }
-    : { cls: 'show-yellow', text: `${mmss(t)} — ${gap}s off ${GOAL.label}.${gain} Real progress; keep building and re-test in 3 weeks.` };
-  if (n >= 8) return t <= g ? { cls: 'show-info', text: `${mmss(t)} — already at the Jan 1 goal.${gain} Goal-pace speeds go up automatically; aim for ${mmss(GOAL.stretch)}.` }
-    : t <= 750 ? { cls: 'show-info', text: `${mmss(t)} — on track for ${GOAL.label}.${gain} Keep stretching the nonstop runs.` }
-    : { cls: 'show-yellow', text: `${mmss(t)} — behind schedule.${gain} The fix is more running, not faster running: do every run/walk day and slow down rather than stop.` };
-  if (t <= g) return { cls: 'show-info', text: `${mmss(t)} — already at the Jan 1 goal. Goal-pace speeds will go up; aim for ${mmss(GOAL.stretch)}.` };
-  if (t <= 900) return { cls: 'show-info', text: `${mmss(t)} baseline. Most of the drop to ${GOAL.label} comes from running the whole mile instead of walking part of it; the rest comes from the 6.2 mph sessions. Aggressive — every session counts.` };
-  return { cls: 'show-yellow', text: `${mmss(t)} baseline. ${GOAL.label} by Jan 1 is a stretch; the run/walk days matter most. Speeds adjust after the Day 15 test.` };
+  const exp = Math.round(expectedTT(n)), diff = t - exp, first = trials()[0] || (S.prior?.tt ? { n: 0, t: S.prior.tt } : null);
+  const gain = first && first.t > t ? ` That's ${mmss(first.t - t)} faster than ${first.n ? 'Day ' + first.n : 'your first mile (14:00)'}.` : '';
+  if (t < MISSION) return { cls: 'show-info', text: `${mmss(t)} — SUB-8. Mission complete.${gain}` };
+  if (diff <= -15) return { cls: 'show-info', text: `${mmss(t)} — ahead of schedule (plan expected about ${mmss(exp)}).${gain} Your speeds go up automatically.` };
+  if (diff <= 20) return { cls: 'show-info', text: `${mmss(t)} — on schedule for sub-8 by ${fmtDate(dateOf(TOTAL))}.${gain}` };
+  return { cls: 'show-yellow', text: `${mmss(t)} — behind the plan's ${mmss(exp)}.${gain} Speeds adjust to you. Consistency beats pushing: stay healthy and the gap closes.` };
 }
 function renderScorecard() {
   $('scorecard').innerHTML = EVENT_ORDER.map(k => {
@@ -1541,7 +1592,7 @@ function renderStats() {
   const last = tr[tr.length - 1];
   $('verdict').className = 'alert-banner' + (last ? ' ' + verdict(last.t, last.n).cls : '');
   $('verdict').textContent = last ? verdict(last.t, last.n).text : '';
-  if (!tr.length) $('trialList').innerHTML = '<div class="chart-empty">No mile times yet. Log one on Day 1, 15 or 35 (or any day you do a mile test).</div>';
+  if (!tr.length) $('trialList').innerHTML = '<div class="chart-empty">No mile times yet. Log one on any checkpoint day (or any day you run a mile test).</div>';
   else {
     const first = tr[0].t;
     $('trialList').innerHTML = `<div class="table-scroll" style="max-height:none"><table class="pace-table"><thead><tr><th>Day</th><th>Time</th><th>MPH</th><th>vs ${GOAL.label}</th><th>vs Day ${tr[0].n}</th></tr></thead><tbody>` +
@@ -1553,18 +1604,18 @@ function renderStats() {
 }
 function lineChart(el, field, color, fmt, ref, tf = v => v) {
   const pts = [];
-  for (let n = 1; n <= 35; n++) { const v = S.days[n]?.[field]; if (v !== undefined && v !== null && v !== '') pts.push({ n, v: tf(+v) }); }
+  for (let n = 1; n <= TOTAL; n++) { const v = S.days[n]?.[field]; if (v !== undefined && v !== null && v !== '') pts.push({ n, v: tf(+v) }); }
   if (pts.length < 2) { el.innerHTML = `<div class="chart-empty">Log at least two days to see a trend.</div>`; return; }
   const W = 340, H = 140, L = 30, R = 8, Tp = 10, B = 22;
   let lo = Math.min(...pts.map(p => p.v)), hi = Math.max(...pts.map(p => p.v));
   if (ref !== undefined) { lo = Math.min(lo, ref); hi = Math.max(hi, ref); }
   const pad = Math.max(1, (hi - lo) * 0.15); lo = Math.floor(lo - pad); hi = Math.ceil(hi + pad);
-  const x = n => L + (n - 1) / 34 * (W - L - R);
+  const x = n => L + (n - 1) / (TOTAL - 1) * (W - L - R);
   const y = v => Tp + (1 - (v - lo) / (hi - lo)) * (H - Tp - B);
   const ticks = [lo, Math.round((lo + hi) / 2), hi];
   let svg = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${field === 'rhr' ? 'Resting heart rate' : 'Sleep'} by day">`;
   ticks.forEach(t => { svg += `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" stroke="#263349" stroke-width="1"/><text x="${L - 5}" y="${y(t) + 3.5}" fill="#8b9ab0" font-size="10" text-anchor="end">${t}</text>`; });
-  [1, 8, 15, 22, 29, 35].forEach(n => { svg += `<text x="${x(n)}" y="${H - 6}" fill="#8b9ab0" font-size="10" text-anchor="${n === 35 ? 'end' : n === 1 ? 'start' : 'middle'}">D${n}</text>`; });
+  [1, 29, 57, 85, 113, TOTAL].forEach(n => { svg += `<text x="${x(n)}" y="${H - 6}" fill="#8b9ab0" font-size="10" text-anchor="${n === TOTAL ? 'end' : n === 1 ? 'start' : 'middle'}">D${n}</text>`; });
   if (ref !== undefined) svg += `<line x1="${L}" x2="${W - R}" y1="${y(ref)}" y2="${y(ref)}" stroke="#a3b1c6" stroke-dasharray="3 3" stroke-width="1"/><text x="${W - R}" y="${y(ref) - 4}" fill="#a3b1c6" font-size="10" text-anchor="end">target ${ref}</text>`;
   svg += `<polyline fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p => `${x(p.n)},${y(p.v)}`).join(' ')}"/>`;
   pts.forEach(p => { svg += `<circle cx="${x(p.n)}" cy="${y(p.v)}" r="3.5" fill="${color}" stroke="#0f172a" stroke-width="2"/>`; });
@@ -1631,9 +1682,9 @@ function workoutKcal(n, kg) {
   const segs = d.timer.length ? d.timer : [seg('Walk', 1200, 'easy', SPD.walk)];
   return Math.round(segs.reduce((a, s) => a + ((s.met ?? (s.mph ? runMet(s.mph) : 7)) - 1) * kg * s.secs / 3600, 0));
 }
-function planDayOf(iso) { const n = Math.round((parseISO(iso) - parseISO(S.start)) / DAY_MS) + 1; return n >= 1 && n <= 35 ? n : null; }
+function planDayOf(iso) { const n = Math.round((parseISO(iso) - parseISO(S.start)) / DAY_MS) + 1; return n >= 1 && n <= TOTAL ? n : null; }
 function latestWeightKg(iso) {
-  const upto = planDayOf(iso) ?? (parseISO(iso) > parseISO(S.start) ? 35 : 0);
+  const upto = planDayOf(iso) ?? (parseISO(iso) > parseISO(S.start) ? TOTAL : 0);
   for (let n = upto; n >= 1; n--) { const w = S.days[n]?.weight; if (w) return w; }
   return S.profile.weightKg;
 }
@@ -1653,7 +1704,7 @@ function targets(iso) {
   else daily = bmr * p.activity;
   const tdee = Math.round(daily + work);
   let deficit = p.deficit, why = '';
-  if (n === 34 || n === 35) { deficit = 0; why = 'Race week fuel: eat at maintenance today.'; }
+  if (n === TOTAL - 1 || n === TOTAL) { deficit = 0; why = 'Test fuel: eat at maintenance today.'; }
   else if (HARD.includes(type) || (n && planDay(n).hard)) { deficit = Math.round(p.deficit / 2); why = 'Hard session: half deficit so the workout is fuelled. Carbs before, protein after.'; }
   const floor = p.sex === 'f' ? 1200 : 1500;
   const target = Math.max(floor, Math.round((tdee - deficit) / 10) * 10);
@@ -1838,8 +1889,8 @@ const SNAP_LBL = { workout: 'Session done', gtg: 'Grease the groove', sleep: 'Sl
 function snapData() {
   const n = sel, d = planDay(n), dd = dayData(n), iso = fmtISO(dateOf(n));
   const tg = targets(iso), foods = foodOf(iso), eaten = eatenOf(iso), prot = foods.reduce((a, f) => a + f.p, 0);
-  const daysLeft = Math.round((dateOf(35) - dateOf(n)) / DAY_MS);
-  let done = 0; for (let i = 1; i <= 35; i++) if (S.days[i]?.checks?.workout) done++;
+  const daysLeft = Math.round((dateOf(TOTAL) - dateOf(n)) / DAY_MS);
+  let done = 0; for (let i = 1; i <= TOTAL; i++) if (S.days[i]?.checks?.workout) done++;
   let streak = 0, k = n; if (!S.days[k]?.checks?.workout) k--; while (k >= 1 && S.days[k]?.checks?.workout) { streak++; k--; }
   const passing = EVENT_ORDER.filter(e => gradeOf(e, bestOf(e))).length;
   const tests = EVENT_ORDER.filter(e => dd[e] != null).map(e => ({ e, v: dd[e], g: gradeOf(e, dd[e]) }));
@@ -1872,7 +1923,7 @@ function renderSnap() {
   $('snapCard').innerHTML = `
     <div class="sn-top">
       <div><div class="sn-brand">PFA COMMAND</div><div class="sn-date">${dateOf(x.n).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</div></div>
-      <div class="sn-day"><b>Day ${x.n}</b><span>of 35</span></div>
+      <div class="sn-day"><b>Day ${x.n}</b><span>of ${TOTAL}</span></div>
     </div>
     <div class="sn-sub">Week ${x.week} · ${x.daysLeft > 0 ? `${x.daysLeft} days to test` : x.daysLeft === 0 ? 'TEST DAY' : 'test complete'}</div>
     <div class="sn-mode">${recap ? 'Day recap' : "Today's plan"}</div>
@@ -1907,27 +1958,27 @@ function renderSnap() {
     ${recap ? `<div class="sn-block"><div class="sn-h">Non-negotiables</div><ul class="sn-checks">${checks}</ul></div>` : ''}
     ${!recap ? `<div class="sn-block"><div class="sn-h">Also today</div><ul class="sn-kv sn-break">
       ${x.d.test || x.d.type === 'trial' || x.d.type === 'raceday' ? EVENT_ORDER.filter(e => x.d.type === 'raceday' || x.d.type === 'trial' ? true : e !== 'ruck' && e !== 'tt').map(e => { const b = bestOf(e); return `<li><span>Test · ${esc(PFA[e].name)}</span><b>${PFA[e].passMax ? '≤ 45:00' : PFA[e].unit === 'reps' ? 'min ' + PFA[e].steps[6] : '≤ 8:00'}${b != null ? ` · best ${fmtVal(e, b)}` : ''}</b></li>`; }).join('') : ''}
-      ${x.d.type !== 'rest' && x.n !== 35 ? `<li><span>Grease the groove</span><b>${esc(gtg())}</b></li>` : ''}
+      ${x.d.type !== 'rest' && x.n !== TOTAL ? `<li><span>Grease the groove</span><b>${esc(gtg())}</b></li>` : ''}
       <li><span>Calories / protein</span><b>${fmtK(x.tg.target)} kcal · ${x.tg.protein} g</b></li>
       <li><span>Sleep · water</span><b>7.5 h · ~3 L</b></li>
     </ul></div>` : ''}
 
     <div class="sn-foot">
-      <div><b>${x.done}/35</b><span>sessions</span></div>
+      <div><b>${x.done}/${TOTAL}</b><span>sessions</span></div>
       <div><b>${x.streak}</b><span>day streak</span></div>
       <div><b>${x.passing}/5</b><span>events passing</span></div>
     </div>
-    <div class="sn-bar thin"><i style="width:${x.done / 35 * 100}%"></i></div>`;
+    <div class="sn-bar thin"><i style="width:${x.done / TOTAL * 100}%"></i></div>`;
 }
 function snapText() {
   const x = snapData(), recap = snapMode === 'recap', ok = !!x.dd.checks.workout;
-  const lines = [`PFA Command · Day ${x.n}/35 · ${fmtDate(dateOf(x.n))}`, recap ? 'DAY RECAP' : "TODAY'S PLAN",
+  const lines = [`PFA Command · Day ${x.n}/${TOTAL} · ${fmtDate(dateOf(x.n))}`, recap ? 'DAY RECAP' : "TODAY'S PLAN",
     `${recap ? (ok ? '✅' : '❌') : '🏋️'} ${x.d.title}${!recap && x.d.dur !== '—' ? ` (${x.d.dur})` : ''}`];
   if (!recap) {
     x.steps.forEach(s => lines.push('• ' + s));
     if (x.tot.secs) lines.push(`⏱ ${mmss(x.tot.secs)} · ${x.tot.mi.toFixed(1)} mi${x.tot.run ? ` · ${Math.round(x.tot.run / 60)} min running · top ${x.tot.top.toFixed(1)} mph` : ''}`);
     if (x.breakdown.length > 1) { lines.push('Treadmill:'); x.breakdown.forEach(b => lines.push('  – ' + b)); }
-    if (x.d.type !== 'rest' && x.n !== 35) lines.push(`➕ Grease the groove: ${gtg()}`);
+    if (x.d.type !== 'rest' && x.n !== TOTAL) lines.push(`➕ Grease the groove: ${gtg()}`);
   } else if (x.tot.secs && x.dd.checks.workout) lines.push(`⏱ ${mmss(x.tot.secs)} · ${x.tot.mi.toFixed(1)} mi${x.tot.run ? ` · ${Math.round(x.tot.run / 60)} min running` : ''}`);
   x.tests.forEach(t => lines.push(`⏱ ${PFA[t.e].name}: ${fmtVal(t.e, t.v)} (${t.g || 'not yet'})`));
   lines.push(`🍽 ${fmtK(x.eaten)} / ${fmtK(x.tg.target)} kcal · protein ${x.prot}/${x.tg.protein} g`);
@@ -2094,7 +2145,8 @@ function showTab(name) {
 function selectDay(n) {
   if (T.running && n !== sel && T.key === 'today' && !confirm('A workout timer is running. Switch day and stop it?')) { $('daySelect').value = sel; return; }
   if (T.running && n !== sel && T.key === 'today') stopTimer();
-  sel = Math.min(35, Math.max(1, n)); renderToday();
+  const nn = Math.min(TOTAL, Math.max(1, n)); if (nn !== sel && !T.running) T.key = 'today';
+  sel = nn; renderToday();
 }
 function bindInput(id, field, parse) {
   $(id).addEventListener('input', () => {
@@ -2111,7 +2163,7 @@ function init() {
   sel = currentDay();
   $('bpmVal').textContent = S.bpm;
   $('voiceToggle').setAttribute('aria-pressed', S.voice);
-  $('raceDate').value = fmtISO(dateOf(35)); $('baseBpm').value = S.bpm;
+  $('raceDate').value = fmtISO(dateOf(TOTAL)); $('baseBpm').value = S.bpm;
 
   document.querySelectorAll('.nav-btn').forEach(b => b.onclick = () => showTab(b.dataset.tab));
   $('prevDay').onclick = () => selectDay(sel - 1);
@@ -2173,7 +2225,7 @@ function init() {
 
   $('raceDate').addEventListener('change', e => {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) return;
-    const d = parseISO(e.target.value); d.setDate(d.getDate() - 34); S.start = fmtISO(d); save(); sel = currentDay(); renderAll(); toast('Plan dates updated');
+    const d = parseISO(e.target.value); d.setDate(d.getDate() - (TOTAL - 1)); S.start = fmtISO(d); save(); sel = currentDay(); renderAll(); toast('Plan dates updated');
   });
   $('baseBpm').addEventListener('change', e => { const v = parseInt(e.target.value, 10); if (v) setBpm(v); e.target.value = S.bpm; });
 
@@ -2218,7 +2270,7 @@ function init() {
 
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
-function renderAll() { renderKPIs(); renderToday(); renderPlan(); renderFuel(); $('raceDate').value = fmtISO(dateOf(35)); }
+function renderAll() { renderKPIs(); renderToday(); renderPlan(); renderFuel(); $('raceDate').value = fmtISO(dateOf(TOTAL)); }
 
 init();
 })();
